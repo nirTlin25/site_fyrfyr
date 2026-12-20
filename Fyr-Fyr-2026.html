@@ -1,0 +1,727 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff8eca"><title>Фыр-фыр • Наш год в чате</title>
+<style>
+*{box-sizing:border-box}html{--ink:#170f1c;--paper:#fff6df;--bg:#ff8eca;--fg:var(--ink);--pop:#d0ff44;--unit:min(1vw,1.58vh);-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:'Helvetica Neue',Arial,sans-serif;letter-spacing:-.03em;transition:background .3s;overscroll-behavior-x:none}
+button{color:inherit;font:inherit;letter-spacing:inherit;background:none;cursor:pointer;border:none;padding:0;touch-action:manipulation;transition:transform .18s,background .18s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.97)}button:focus-visible{outline:3px dashed currentColor;outline-offset:4px}
+button svg{display:block;flex-shrink:0}svg{overflow:visible}
+#shell{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:clip}
+#shell:before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.19' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");opacity:.45;mix-blend-mode:multiply;pointer-events:none}
+#backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+#backdrop svg{width:100%;height:100%;position:absolute}
+header,footer,.row,.pill,.circle,.tag,.switch,.mix{display:flex;align-items:center}
+header,footer{width:90%;max-width:1780px;margin:0 auto;justify-content:space-between;z-index:3;gap:20px}
+header{padding:clamp(18px,4vh,48px) 0 12px}
+footer{padding:16px 0 clamp(20px,4vh,48px)}
+.row{gap:12px}.brand{font-size:clamp(24px,2.1vw,42px);font-weight:950;letter-spacing:-.075em;gap:10px}
+.brand svg{width:1.55em;height:1.35em}
+.circle,.pill,.tag,.switch{justify-content:center;gap:9px;border-radius:99px;border:2px solid currentColor;font-size:1rem;font-weight:720;letter-spacing:-.03em}
+.circle{width:48px;height:48px}.pill{min-height:48px;padding:0 20px}
+.solid,.play{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.play{font-size:clamp(1.1rem,1.5vw,1.75rem);letter-spacing:-.04em;padding:0 1.65em;min-height:3.35em;gap:.72em;color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.play svg{color:#d0ff44;width:1em}.play:hover{box-shadow:0 5px 0 var(--pop)}
+#content{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;position:relative}
+.scene{width:min(86%,calc(var(--unit) * 92),1640px);display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:1.65rem auto;align-items:center;animation:appear .43s cubic-bezier(.17,.7,.25,1) both}
+.scene>*{min-width:0}.hero{grid-template-columns:47% 53%;gap:0;margin:0 auto}
+.kicker,.stamp,.meta,.time,.count,.method{font-weight:750;letter-spacing:.085em;text-transform:uppercase;font-size:clamp(.8rem,1vw,1.15rem)}
+.kicker{margin-bottom:1.2rem;display:flex;align-items:center;gap:.7em}
+.kicker:before{content:"";display:inline-block;width:.75em;height:.75em;background:currentColor;border-radius:50%}
+.stamp{display:inline-flex;align-items:center;gap:.65em;font-size:clamp(1rem,1.4vw,1.55rem);text-transform:none;letter-spacing:-.035em;padding:.43em .95em;background:var(--pop);color:var(--ink);border:2px solid;border-radius:99px;transform:rotate(-4deg);margin-bottom:1.35em;box-shadow:0 .16em var(--ink)}
+.stamp svg{height:.88em;width:1em}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1,h2,.digit,h3,.giant{font-weight:950;letter-spacing:-.081em;line-height:.96}
+h1{white-space:nowrap;font-size:min(10.45vw,16vh,200px);line-height:.87;letter-spacing:-.091em;margin-left:-.04em;-webkit-text-stroke:.017em}
+h1 span{display:inline-block;position:relative}
+h1 span svg{position:absolute;bottom:-.21em;left:.06em;width:100%;height:.23em}
+.hero .play{margin-top:clamp(40px,7.3vh,110px)}
+.duo{display:block;width:113%;margin:-5% 0 -3% -5%;max-width:94vh;filter:drop-shadow(0 6px 0 #170f1c14)}
+.spin,.beat,.hug{transform-box:fill-box;transform-origin:center}
+.spin{animation:spin 15s linear infinite}.beat{animation:beat 1.9s ease infinite}.hug{animation:hug 5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes beat{0%,55%,100%{transform:scale(1)}15%{transform:scale(1.11)}30%{transform:scale(.98)}40%{transform:scale(1.06)}}@keyframes hug{50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.989)}to{opacity:1;transform:none}}
+#progress{display:flex;flex:1;gap:5px;max-width:100%}#progress button{height:28px;flex:1;display:flex;align-items:center}
+#progress button:after{content:'';height:5px;border-radius:20px;background:currentColor;width:100%;opacity:.22}
+#progress button.done:after,#progress button:hover:after{opacity:1}
+.count{letter-spacing:.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+footer .circle{width:50px;height:50px}
+.method{font-size:.875rem;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:4px}
+.coverFoot{display:flex;align-items:center;gap:10px;font-size:clamp(.9rem,1.1vw,1.35rem);font-weight:650;letter-spacing:-.02em}
+h2{font-size:clamp(3rem,calc(var(--unit)*6.1),8.6rem);overflow-wrap:break-word;hyphens:auto;-webkit-text-stroke:.011em}
+h3{font-size:clamp(1.9rem,3vw,4rem);letter-spacing:-.06em}
+.digit{font-size:clamp(4.6rem,calc(var(--unit)*10.7),13rem);letter-spacing:-.085em;white-space:nowrap;line-height:1.02}
+p{font-size:clamp(1.12rem,1.7vw,2.15rem);line-height:1.22;letter-spacing:-.036em;font-weight:530;max-width:33em;margin-top:1.05em}
+small,.small{display:block;font-size:clamp(.94rem,1.1vw,1.35rem);line-height:1.35;letter-spacing:-.015em;margin-top:1em;max-width:38em}
+.action{margin-top:1.4em;flex-wrap:wrap}
+.paper{position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 8px var(--ink);border-radius:26px;padding:clamp(20px,2.65vw,55px);transform:rotate(2deg)}
+.paper:nth-child(even){transform:rotate(-2deg)}
+.tally{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1.8px solid;padding:.68em 0;font-weight:640;font-size:clamp(1.05rem,1.55vw,2.1rem)}
+.tally strong{font-size:1.25em;letter-spacing:-.05em}.tally:last-child{border:0}
+.mix{height:clamp(44px,6.5vh,80px);margin:18px 0;border:2px solid;border-radius:50px;overflow:hidden;font-weight:900;font-size:1.2rem}.mix>div{background:#ff743b;display:grid;place-items:center;height:100%}.mix>div+div{background:#b298ff;flex:1;border-left:2px solid}
+.switch{display:inline-flex;gap:0;margin-top:1.2rem;flex-wrap:wrap;max-width:100%;padding:3px}
+.switch button{border-radius:99px;padding:.65em .92em}.switch .on{background:var(--fg);color:var(--bg)}
+.paper .switch .on,dialog .switch .on{background:var(--ink);color:var(--paper)}
+.speech{display:flex;flex-direction:column;gap:clamp(10px,1.6vh,23px)}
+.bubble{padding:1em 1.1em;background:var(--paper);color:var(--ink);width:fit-content;max-width:90%;border:2.6px solid;border-radius:24px 24px 24px 3px;box-shadow:4px 5px 0 var(--ink);font-weight:650;font-size:clamp(1.1rem,1.56vw,2rem);line-height:1.16;animation:appear .4s both}
+.bubble.b0{align-self:flex-end;background:var(--pop);border-radius:24px 24px 3px 24px}
+.bubble:nth-child(2){animation-delay:.07s}.bubble:nth-child(3){animation-delay:.14s}.bubble:nth-child(4){animation-delay:.21s}
+.time{display:block;font-size:.76rem;letter-spacing:.025em;margin-bottom:.6em}
+.chart{height:clamp(165px,30vh,380px);display:flex;gap:1.15%;align-items:end;margin-top:18px}
+.chart button{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;flex:1;font-size:.88rem;font-weight:700;gap:7px}
+.chart i{display:block;background:var(--ink);width:100%;min-height:10%;border-radius:50px;border:2px solid var(--ink);transition:height .25s}.chart .on i{background:var(--bg)}
+.ranking .tally{padding:.37em 0}.ranking b{font-size:.87em;opacity:.62;margin-right:1em}
+.portrait{width:78%;margin:-4% auto;display:block;max-height:48vh}
+.badge{background:var(--pop);padding:.52em 1em;color:var(--ink);border:2px solid;transform:rotate(-5deg);box-shadow:3px 4px var(--ink);margin:auto;width:fit-content;font-weight:900;font-size:clamp(1.4rem,2.6vw,4rem);letter-spacing:-.04em}
+.wave{display:flex;align-items:center;height:76px;gap:1.1%;margin:.5em 0 1em}
+.wave i{background:var(--ink);flex:1;border-radius:8px;animation:hug 2s infinite}
+dialog{background:var(--paper);color:var(--ink);border:3px solid;border-radius:24px;box-shadow:7px 8px var(--ink);padding:0;width:min(94%,650px);max-height:88svh;overscroll-behavior:contain}
+dialog::backdrop{background:#100c1eaa;backdrop-filter:blur(6px)}
+.dhead{display:flex;position:sticky;top:0;padding:16px 22px;gap:16px;justify-content:space-between;align-items:center;z-index:1;background:var(--paper);border-bottom:2px solid}
+.dhead h3{font-size:1.8rem}.dhead .circle{width:40px;height:40px;flex:none}
+.inside{padding:12px 24px 23px}.inside p,.inside .tally{font-size:1.05rem;line-height:1.38}.inside p{text-wrap:pretty}.inside .tally{width:100%;justify-content:space-between;text-align:left}.inside .tally b{flex:none}.inside .tally span{flex:1;margin-left:12px}
+.dot{width:1.4em;height:1.4em;border-radius:50%;border:1.6px solid;display:inline-block;flex:none}
+#content:focus{outline:none}.note{font-weight:750;font-size:.93rem;margin-top:12px}
+@media(min-width:801px) and (max-aspect-ratio:6/5){.scene{width:91%;gap:4%}.hero{gap:0}h2{font-size:6.4vw}}
+@media(max-width:800px){
+header,footer{width:89%;gap:12px}header{padding:18px 0 5px}.brand{font-size:23px;gap:7px}.row{gap:8px}.circle,footer .circle{width:42px;height:42px}.pill{min-height:43px;padding:0 16px}
+#chapters{font-size:0;gap:0;width:42px;height:42px;min-height:0;padding:0}.scene{width:min(87%,530px);grid-template-columns:100%;gap:28px;margin:28px auto}.hero{text-align:center;gap:0;margin:8px auto 0;display:flex;flex-direction:column;justify-content:center}.hero>div:first-child{display:contents}
+h1{white-space:nowrap;font-size:min(18.5vw,10.6svh);line-height:.88;order:1}.stamp{font-size:1rem;margin:10px 0 18px;order:0}
+.hero .play{margin-top:0;order:3;min-height:3em;font-size:1.15rem}
+.hero .art{order:2;width:min(100%,45svh);margin:2.5svh auto 0}.duo{width:105%;margin:0 -2.5%}
+footer{padding:12px 0 max(17px,env(safe-area-inset-bottom))}footer .coverFoot,.method{font-size:.8rem}#progress{gap:3px}#progress button:after{height:4px}.count{font-size:.8rem}
+h2{font-size:clamp(2.6rem,10.7vw,4.2rem);line-height:.97}.digit{font-size:min(19vw,7.5rem)}p{font-size:1.125rem;margin-top:14px}
+.kicker{font-size:.8rem;margin-bottom:12px}.paper{transform:none!important;padding:18px 20px;border-radius:20px;box-shadow:4px 5px var(--ink)}
+.action{margin-top:16px}.switch{font-size:.96rem;margin-top:15px}.switch button{padding:.6em .75em}
+.tally{padding:.5em 0}.bubble{font-size:1.05rem;padding:.8em .94em}.time{font-size:.75rem;margin-bottom:.4em}.chart{height:165px}.chart button{font-size:.79rem}
+.portrait{max-height:30svh;margin:-2% auto -4%}.scene .mini{max-width:260px;max-height:29svh;margin:auto}.badge{font-size:1.45rem}
+.ranking .tally{padding:.32em 0}.wave{height:46px}.small,small{font-size:.93rem}
+}
+@media(max-height:580px) and (min-width:801px){.hero .art{max-width:69vh}.hero h1{font-size:14vh}.hero .play{margin-top:34px}.hero .stamp{margin-bottom:18px}header,footer{padding:10px 0}.scene{margin:12px auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:800px){h2{font-size:min(10.3vw,3.8rem)}.scene .duo{max-width:100%}.scene:not(.hero) .duo{max-height:34svh;margin:auto}.switch{font-size:clamp(.84rem,3.8vw,1rem)}.chart{gap:1%}.tally{gap:10px}.tally strong{white-space:nowrap}.scene.hero .art{margin-top:2.1svh}.hero .duo{margin:auto}}
+@media(min-width:801px){.hero .art{align-self:center}.scene:not(.hero) .duo{max-height:70vh}.scene:not(.hero) h2{font-size:min(5.85vw,9.3vh,8rem)}} 
+:root{--ease:cubic-bezier(.18,.86,.27,1);--spring:cubic-bezier(.2,1.52,.38,1);--sp:.6s}
+#backdrop>svg{animation:drift 14.4s ease-in-out infinite alternate;transform:scale(1.13)}
+@keyframes drift{to{transform:translate(3%,2%) rotate(5deg) scale(1.16)}}
+#backdrop .tex{position:absolute;inset:0;overflow:hidden}
+.rays{background:repeating-conic-gradient(from 25deg at 74% 52%,transparent 0deg 9deg,#fff1ce3b 9deg 18deg);position:absolute;inset:-9%;animation:zoomBG 9.6s ease-in-out alternate infinite}
+@keyframes zoomBG{from{transform:translateX(-1%)}to{transform:translateX(4%) scale(1.08)}}
+.rail{position:absolute;left:0;top:17%;font-size:min(21vw,33vh);line-height:1;font-weight:1000;letter-spacing:-.08em;opacity:.075;white-space:nowrap;transform-origin:left center;animation:rail 28s linear infinite;width:max-content}
+.rail.second{top:62%;animation-direction:reverse;animation-duration:38s}
+@keyframes rail{from{transform:translateX(0) skew(-12deg)}to{transform:translateX(-50%) skew(-12deg)}}
+.mural{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:var(--fg)}
+.mural i{position:absolute;display:block;width:var(--d);aspect-ratio:1;animation:driftDot var(--t) ease-in-out infinite alternate;animation-delay:var(--o);opacity:.48;will-change:transform}
+.mural i svg{width:100%;height:100%}
+@keyframes driftDot{0%{transform:translate3d(0,0,0) rotate(-18deg) scale(.8)}100%{transform:translate3d(12px,-34px,0) rotate(16deg) scale(1.07)}}
+#shell[data-i="12"] #backdrop,#shell[data-i="18"] #backdrop{background:radial-gradient(ellipse at 68% 115%,#7341ab 0%,#2d195b 46%,#14122f 90%)}
+#shell[data-i="19"] #backdrop{background:radial-gradient(ellipse at 75% 30%,#411572,#1d0e37 64%)}
+#curtain{position:fixed;inset:0;overflow:hidden;z-index:20;pointer-events:none;isolation:isolate}
+#curtain b{position:absolute;inset:-1%;background:var(--sw);transform-origin:0 50%;animation:wipe .60s cubic-bezier(.69,.03,.24,.98) forwards;clip-path:polygon(0 0,85% 0,100% 100%,0 100%)}
+#curtain b:nth-child(2){animation-delay:.045s;transform:translateX(-120%)}
+#curtain b.out{animation-name:iris;clip-path:circle(0% at 50% 50%);transform:none}
+@keyframes iris{0%{clip-path:circle(0 at 50% 50%)}44%,54%{clip-path:circle(75% at 50% 50%)}100%{clip-path:circle(0 at 50% 50%)}}
+@keyframes wipe{0%{transform:translateX(-118%) scaleX(1.45)}42%,53%{transform:translateX(-10%) scaleX(1.45)}100%{transform:translateX(108%) scaleX(1.45)}}
+#curtain b:not(.out){left:-3%;width:108%;transform-origin:50% 50%}
+#curtain strong{position:absolute;inset:0;display:grid;place-items:center;animation:flash .65s both;font-size:min(17vw,29vh);letter-spacing:-.08em;line-height:1;font-weight:1000;color:var(--flash);text-align:center}
+@keyframes flash{0%,21%{opacity:0;transform:scale(.62) rotate(9deg)}39%,58%{opacity:1;transform:scale(1) rotate(-5deg)}80%,100%{opacity:0;transform:scale(1.2) rotate(-10deg)}}
+#curtain:empty{display:none}
+.scene{animation:none}
+.scene h1,.scene h2{animation:rise .75s var(--ease) both;transform-origin:0 80%}
+@keyframes rise{0%{opacity:0;transform:translate3d(0,36px,0) rotate(3deg) scale(.88)}65%{opacity:1;transform:translate3d(0,-2px,0) rotate(-.5deg) scale(1.01)}100%{transform:none}}
+.kicker,.stamp,.scene p,.scene .action,.scene small,.scene .switch,.hero .launch,.hero .quiet{animation:slideIn .6s var(--ease) both;animation-delay:var(--delay,0s)}
+.scene p{--delay:.16s}.scene .action,.hero .launch,.scene .switch{--delay:.30s}.scene small,.hero .quiet{--delay:.42s}
+@keyframes slideIn{from{opacity:0;translate:0 17px}to{opacity:1;translate:0 0}}
+.hero .stamp{animation:sticker .65s var(--spring) both}
+@keyframes sticker{from{opacity:0;scale:.52;rotate:-18deg}to{opacity:1;scale:1;rotate:0deg}}
+.hero h1 span path{transform-box:fill-box;transform-origin:0 50%;animation:underline .55s .52s var(--ease) backwards}
+@keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero .launch{gap:16px;flex-wrap:wrap;margin-top:clamp(34px,7vh,100px)}
+.hero .play{margin:0;position:relative;overflow:hidden;padding:0 1.36em;min-height:3.2em}
+.hero .play:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff45 45%,transparent 55%);animation:sheen 4.8s ease-in-out infinite;transform:translateX(-100%)}
+@keyframes sheen{50%,100%{transform:translateX(100%)}}
+.quiet{font-weight:680;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.art{position:relative;display:grid;place-items:center;isolation:isolate}
+.art .duo{margin:0;width:112%;max-height:76svh;filter:drop-shadow(0 9px 0 #20042e15);animation:plate 1.05s var(--ease) both}
+@keyframes plate{0%{opacity:0;transform:translate(12%,12%) rotate(55deg) scale(.54)}66%{transform:translateY(-1%) rotate(-4deg) scale(1.03);opacity:1}100%{transform:none}}
+.duo .hug{animation:sway 4.8s ease-in-out infinite}.duo .beat{animation:double 1.2s ease-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-5px)}}
+@keyframes double{0%,42%,100%{transform:scale(1)}10%{transform:scale(1.18)}23%{transform:scale(1.04)}32%{transform:scale(1.1)}}
+.duo>path,.portrait>path{transform-origin:center;transform-box:fill-box;animation:sparkle 2.4s ease-in-out infinite alternate}
+.duo>path:nth-of-type(even),.portrait>path:nth-of-type(even){animation-delay:-1.3s}
+@keyframes sparkle{0%{scale:.7;rotate:-8deg}100%{scale:1.13;rotate:12deg}}
+.duo>g:last-child{animation:sticker .68s .38s var(--spring) backwards;transform-box:fill-box;transform-origin:center}
+.art>button{display:grid;place-items:center;width:100%;height:100%;border-radius:50%}
+.art>button:active{transform:scale(.965) rotate(-2deg)}
+.art>button:hover .beat{animation-duration:.6s}
+.art>button svg{grid-area:1 / 1}
+#fx{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden}
+#fx span{position:absolute;display:block;will-change:transform;line-height:1;font-size:clamp(1.3rem,3vw,4rem);font-weight:1000;letter-spacing:-.06em;white-space:nowrap}
+#fx span svg{width:100%;height:100%}
+#auto[hidden]{display:none}
+#auto{position:relative}
+#auto:after{content:'';position:absolute;inset:-6px;background:conic-gradient(currentColor var(--pct,0%),transparent 0);mask:radial-gradient(closest-side,transparent calc(100% - 3px),black calc(100% - 2px));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),black calc(100% - 2px));border-radius:50%}
+#auto[aria-pressed=false]:after{display:none}
+#progress button.now:after{height:9px;opacity:1;background:linear-gradient(to right,currentColor var(--pct,0%),color-mix(in srgb,currentColor 27%,transparent) 0)}
+html:not(.rolling) #progress button.now:after{background:currentColor}
+#progress button.now{flex:2}
+.paper{animation:popIn .66s .12s var(--ease) backwards}
+@keyframes popIn{0%{opacity:0;scale:.78;translate:9% 12%;rotate:9deg}72%{opacity:1;scale:1.015;translate:0 -1%;rotate:-1deg}100%{scale:1;rotate:0deg}}
+.scene .bubble{animation:say .47s var(--spring) backwards;animation-delay:var(--wait,.24s);transform-origin:left bottom}
+.scene .b0{transform-origin:right bottom}
+@keyframes say{from{opacity:0;transform:translateY(17px) scale(.66) rotate(3deg)}to{opacity:1;transform:none}}
+.scene .bubble+.bubble{margin-top:0}
+.scene .ranking .tally,.scene .tally{animation:item .47s var(--ease) backwards;animation-delay:calc(.21s + var(--pos,0)*.065s)}
+@keyframes item{from{opacity:0;translate:14% 0}to{opacity:1;translate:0 0}}
+.chart i{animation:stretch .72s var(--spring) backwards;animation-delay:calc(.18s + var(--pos,0)*.055s);transform-origin:center bottom}
+@keyframes stretch{from{transform:scaleY(.04)}to{transform:scaleY(1)}}
+.mix{animation:openMix .88s .21s var(--ease) backwards}
+@keyframes openMix{from{clip-path:inset(0 50% round 99px)}to{clip-path:inset(0 0 round 99px)}}
+.wave i{animation:equalizer var(--t,1.2s) ease-in-out infinite alternate}
+@keyframes equalizer{0%{scale:1 .38}50%{scale:1 1}100%{scale:1 .58}}
+.portrait{animation:portraitShow .85s var(--ease) both}
+.portrait polygon{transform-box:fill-box;transform-origin:center;animation:spin 48s linear infinite}
+@keyframes portraitShow{from{opacity:0;transform:scale(.46) rotate(-28deg)}70%{transform:scale(1.03) rotate(3deg)}to{transform:none}}
+.badge{animation:sticker .55s .48s var(--spring) backwards;position:relative}
+dialog[open]{animation:popIn .25s var(--ease) backwards}
+@media(min-width:801px){.hero .art{width:98%;margin-left:2%}.hero .launch .play{font-size:clamp(1rem,1.45vw,1.75rem)}.hero h1{font-size:min(10.3vw,15vh,200px)}}
+@media(max-width:800px){
+.hero .launch{order:3;justify-content:center;flex-direction:column;gap:0;margin:0}.hero .quiet{font-size:.92rem;min-height:37px}.hero .art{width:min(94%,42svh);margin-top:1.8svh!important}.hero .play{font-size:1.07rem;min-height:2.9em}
+.hero .stamp{margin:5px 0 15px}.hero h1{font-size:min(19.2vw,10svh)}.art .duo{width:100%;max-height:42svh}
+header>.row{gap:11px}#auto:after{inset:-5px}.coverFoot{font-size:.78rem}
+#shell:not([data-i="0"]) footer{position:sticky;bottom:0;background:var(--bg);z-index:6;border-radius:26px 26px 0 0;box-shadow:0 9px 0 9px var(--bg);padding:8px 4px max(10px,env(safe-area-inset-bottom))}
+#shell:not([data-i="0"]) .scene{gap:20px;margin:18px auto 26px}
+}
+@media(max-width:365px){header,footer{width:92%}.brand{font-size:20px}.circle{width:37px;height:37px}header>.row{gap:8px}}
+.strip{display:block;width:100%;margin:auto;max-height:32vh}
+.strip.bar,.strip.phone{max-height:34vh}
+.ill{display:block;width:100%;margin:auto auto .7rem;position:relative}
+.ill:active{transform:scale(.97) rotate(-2deg)}
+.stop{animation:appearStop .38s calc(.32s + var(--j)*.18s) var(--spring) backwards;transform-box:fill-box;transform-origin:center}
+@keyframes appearStop{from{transform:scale(0)}to{transform:scale(1)}}
+.dotted{animation:dash 2.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-90}}
+.toast,.ringing,.fry,.moon{transform-box:fill-box;transform-origin:center}
+.toast{animation:glasses 3.6s ease infinite;transform-origin:center 85%}
+@keyframes glasses{0%,32%,100%{transform:rotate(-5deg)}12%,16%{transform:rotate(8deg) translate(12px,-12px)}}
+.fry{animation:fryIn .55s var(--spring) backwards;animation-delay:calc(.07s*var(--j))}
+@keyframes fryIn{from{transform:translateY(-120px) rotate(25deg);opacity:0}to{transform:none;opacity:1}}
+.foam{animation:foam 2.4s infinite linear}
+@keyframes foam{0%{opacity:0;transform:translateY(17px)}35%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.ringing{animation:phone 3.6s infinite}
+@keyframes phone{0%,22%,100%{transform:none}3%,10%,17%{transform:rotate(-4deg)}6%,13%,20%{transform:rotate(5deg)}}
+.ringline{animation:signal 3.6s infinite}
+@keyframes signal{25%,100%{opacity:.08}2%,20%{opacity:1}}
+.tape .spin{animation-duration:3.6s}.deck{text-align:center;position:relative}
+.deck .tape{width:82%;transform:rotate(5deg)}
+.runtime{background:var(--pop);border:3px solid var(--ink);box-shadow:4px 5px var(--ink);border-radius:1em;font-size:min(3vw,4.7vh);font-weight:900;letter-spacing:-.05em;color:var(--ink);display:inline-block;padding:.1em .55em;transform:rotate(-7deg);margin-top:-1.3em;vertical-align:middle;animation:sticker .52s .48s var(--spring) backwards}
+.soundstage .wave{height:5vh;margin:1vh 0;gap:1%}.soundstage .wave i{background:var(--fg)}.soundstage .tally{padding:.44em 0}
+.orb svg{display:block;margin:auto;max-height:35vh;animation:sway 4.8s ease-in-out infinite;width:100%}
+.orb .spin{animation-duration:3.6s}
+#shell[data-i="12"] footer,#shell[data-i="18"] footer{color:var(--paper)}
+#backdrop .tex .roof{width:100%;position:absolute;bottom:0;left:0;top:auto;height:17%;opacity:.65}
+.windowLight{animation:wake 7.2s steps(1) infinite}
+@keyframes wake{0%,100%{fill:#342950}40%,68%{fill:#ffdc84}}
+.comet{position:absolute;width:18vw;height:2px;box-shadow:0 0 7px #cbbcff;top:3%;left:89%;background:linear-gradient(90deg,white,transparent);animation:shoot 7.2s ease-out infinite;transform-origin:left center}
+.comet.twin{animation-delay:-3.6s;left:58%;top:30%}
+@keyframes shoot{0%{transform:translate(0,0) rotate(-27deg) scaleX(.1);opacity:0}7%{opacity:1}25%,100%{transform:translate(-87vw,44vw) rotate(-27deg);opacity:0}}
+.nightDial{position:relative;width:fit-content}.nightDial .nightmoon{margin:-15% auto -3%;width:86%}
+.nightDial .digit{color:#ffebae;text-shadow:0 0 60px #ffc27770;letter-spacing:-.07em}
+.moon{animation:floatMoon 4.8s ease-in-out alternate infinite}
+@keyframes floatMoon{to{transform:translateY(-14px) rotate(9deg)}}
+.tear{position:absolute;width:100%;inset:0;background:#a6192f;opacity:.32;clip-path:polygon(74% 0,48% 49%,63% 45%,32% 100%,53% 54%,37% 59%)}
+#shell[data-i="4"] h2{color:var(--pop);font-size:min(11.5vw,16vh);line-height:.75;transform:rotate(-6deg)}
+#shell[data-i="4"] h2 em{color:var(--paper);margin-left:.5em;display:inline-block;animation:sticker .46s .36s var(--spring) backwards}
+#shell[data-i="4"] p{margin-top:1.75em}
+.echoFace svg{width:100%;max-height:34vh;margin:-3vh auto -1vh;display:block;animation:sway 3.6s infinite ease-in-out}
+#echoBody{min-height:12.5rem}.echoBox .method{margin-top:8px}
+.typing{margin-top:16px;background:var(--paper);width:84px;border-radius:26px;padding:12px 16px;display:flex;justify-content:space-between}
+.typing i{background:var(--ink);border-radius:50%;width:11px;height:11px;animation:hop .66s infinite alternate}
+.typing i:nth-child(2){animation-delay:-.22s}.typing i:last-child{animation-delay:-.44s}
+@keyframes hop{to{opacity:.36;transform:translateY(-5px)}}
+#shell[data-i="16"] .mini{width:64%!important}
+#shell[data-i="16"] .mini svg{width:100%;max-height:35vh;animation:spin 9.6s linear infinite}
+#shell[data-i="14"] .bubble{border-radius:9px;box-shadow:6px 6px var(--ink)}
+#shell[data-i="15"] .bubble,#shell[data-i="18"] .bubble{border:0;box-shadow:0 8px 26px #3408281e}
+#shell[data-i="15"] .bubble{font-size:clamp(1.2rem,1.9vw,2.4rem)}
+.constellation{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+#loveCanvas{display:block;width:100%;height:auto;max-width:60vh;cursor:crosshair;touch-action:pan-y;aspect-ratio:1.12}
+#moment{font-weight:700;font-size:1.05rem;letter-spacing:-.02em;color:var(--paper);margin-top:6px}
+.aurora{display:block;width:16px;height:16px;border-radius:100%;box-shadow:0 0 18px currentColor}
+.key{display:flex;align-items:center;gap:8px;margin-top:1em;font-size:1.05rem;font-weight:650;flex-wrap:wrap}
+.key .aurora:last-of-type{margin-left:1em}
+#shell[data-i="20"] h2{line-height:.97;font-size:min(7vw,10vh)}
+#shell[data-i="20"] .kicker:before{display:none}
+#shell[data-i="20"] .kicker{font-size:clamp(17px,1.8vw,32px);letter-spacing:-.03em;text-transform:none}
+#shell[data-i="20"] .kicker:after{content:'♥';display:inline-block;animation:double 1.2s infinite;color:#bc133a}
+#shell[data-i="20"] h2{animation-delay:.7s}
+#shell[data-i="20"] p,#shell[data-i="20"] .action{--delay:1.15s}
+#shell[data-i="20"] .art{animation:popIn .8s .72s backwards}
+@media(min-width:801px){.compact .bubble{font-size:clamp(1rem,1.35vw,1.6rem);padding:.78em 1em}.compact .speech{gap:10px}}
+@media(max-width:800px){
+.strip.bar,.strip.phone{max-height:23svh}.tripmap{max-height:15svh}
+.compact .bubble{font-size:1rem;padding:.65em .8em}.compact .speech{gap:8px}
+#shell[data-i="4"] h2{font-size:17vw;line-height:.88}#shell[data-i="4"] h2 br{display:none}#shell[data-i="4"] h2 em{margin-left:.15em}
+#shell[data-i="4"] p{margin-top:1em}
+.echoFace svg{max-height:22svh;margin:0 auto -6px}#echoBody{min-height:10.4rem}
+.deck .tape,.orb svg{max-height:23svh}.runtime{font-size:1.42rem}
+.nightDial{display:flex;gap:4px;align-items:center;flex-direction:row-reverse}.nightDial .nightmoon{width:32%;margin:0}.nightDial .digit{font-size:17vw}
+#shell[data-i="20"] h2{font-size:11.2vw}.key{font-size:1rem}
+#loveCanvas{max-width:40svh}.mural i{max-width:16px}#shell[data-i="16"] .mini svg{max-height:23svh}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}#curtain,#fx,.trip,.comet{display:none!important}}
+#cinema{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;color:#fff4d8;background:#1a1025;z-index:32;animation:openScreen .55s var(--ease) both}
+#cinema[hidden]{display:none}
+#cinema>div{position:relative;text-align:center;padding:1rem}
+#cinema .caption{font-size:clamp(.84rem,1.3vw,1.3rem);text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--pop);display:block;animation:slideIn .6s .12s both}
+#cinema .ask{font-weight:1000;font-size:min(21vw,34vh);letter-spacing:-.09em;line-height:1.04;white-space:nowrap;display:block;margin:.09em 0;transform-origin:center;animation:askIn .73s .62s var(--spring) backwards}
+#cinema .line{font-size:clamp(1rem,1.8vw,2.1rem);letter-spacing:-.035em;font-weight:550;display:block;animation:slideIn .7s 1.65s both}
+#cinema>button{position:absolute;bottom:6%;color:var(--paper);opacity:.8;padding:16px 21px;font-weight:700}
+#cinema>i{position:absolute;display:block;width:130vmax;height:130vmax;border:solid min(4vw,36px) #ffa7dc;opacity:0;border-radius:48%;z-index:-1;animation:pulseRing 3s ease-out both;animation-delay:calc(.48s + var(--n)*.36s)}
+@keyframes pulseRing{from{transform:rotate(0) scale(.1);opacity:.3}to{transform:rotate(145deg) scale(1.03);opacity:0}}
+@keyframes askIn{from{transform:scale(.3) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes openScreen{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(78% at 50% 50%)}}
+#shell[data-i="12"] .paper,#shell[data-i="2"] .paper{box-shadow:8px 9px var(--ink),0 0 0 1px var(--ink)}
+#shell[data-i="19"] .constellation{background:radial-gradient(ellipse at 50% 40%,#940b9b66,transparent 65%)}
+#shell[data-i="19"] canvas{filter:drop-shadow(0 0 6px #ff82b740)}
+#shell[data-i="4"] .echoBox #echoBody>.speech+.speech{margin-top:14px}
+#shell[data-i="4"] #echoBody .bubble{animation-delay:0s}
+#shell[data-i="1"] .digit{font-variant-numeric:tabular-nums}
+#shell[data-i="1"] .digit,#shell[data-i="9"] .digit,#shell[data-i="19"] .digit{display:block}
+#shell[data-i="5"] .badge,#shell[data-i="6"] .badge{cursor:pointer}
+#shell[data-i="3"] .tally:first-child span{font-weight:950}
+#shell[data-i="3"] .tally:first-child{background:var(--pop);color:var(--ink);padding-left:.45em;padding-right:.45em;border-radius:.32em .32em 0 0}
+#shell[data-i="20"] h2{overflow-wrap:normal;hyphens:none}
+#shell[data-i="0"] .art button,#shell[data-i="20"] .art button{min-width:0;grid-template-columns:100%}
+@media(min-width:801px){#shell[data-i="20"] h2{font-size:min(6.6vw,9.3vh)}.hero .art .duo{max-width:90vh}}
+@media(max-width:800px){#shell:not([data-i="0"]) header{position:sticky;top:0;padding:13px 0 8px;background:var(--bg);box-shadow:0 -16px 0 9px var(--bg);border-radius:0 0 18px 18px}#shell[data-i="14"] .bubble,#shell[data-i="18"] .bubble{font-size:1rem;padding:.68em .85em}#shell[data-i="18"] .speech,#shell[data-i="14"] .speech{gap:9px}#shell[data-i="19"] .constellation{padding-bottom:.5em}}
+
+</style></head>
+<body><div id="shell"><div id="backdrop"></div><header><button class="row brand" id="home" aria-label="На обложку"></button><div class="row"><button class="circle" id="auto" hidden></button><button id="audio" class="circle"></button><button class="pill" id="chapters" aria-label="Все главы"></button></div></header>
+<main id="content" tabindex="-1" aria-live="polite"></main><footer></footer></div>
+<div id="cinema" hidden></div><div id="curtain" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div><dialog id="modal" aria-labelledby="modalName"></dialog>
+<script>
+const ink='#170f1c',cream='#fff6df',lime='#d0ff44',pink='#ff8eca',orange='#ff6428',lilac='#b298ff';
+const heart=(x,y,n,c='#ff374e',r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${n/100})"><path d="M0 -23C-34 -73 -81 -18 0 42C81 -18 34 -73 0 -23Z" fill="${c}" stroke="${ink}" stroke-width="5"/><path d="M-31 -14Q-31 -26 -20 -27" fill="none" stroke="${cream}" stroke-width="7" stroke-linecap="round"/></g>`;
+const star=(x,y,n,c=cream,ang=0)=>`<path transform="translate(${x} ${y}) rotate(${ang}) scale(${n/100})" d="M0 -60Q6 -8 48 0Q5 5 0 60Q-6 7 -48 0Q-7 -6 0 -60Z" fill="${c}" stroke="${ink}" stroke-width="4" stroke-linejoin="round"/>`;
+function burst(x,y,r,c,n=18,t=.81){
+ let p=Array.from({length:n*2},(_,i)=>{let a=i*Math.PI/n,R=i%2?r*t:r;return [x+Math.cos(a)*R,y+Math.sin(a)*R].map(Math.round).join(',')})
+ return `<polygon points="${p.join(' ')}" fill="${c}" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`
+}
+function fox(color,second=false){
+return `<g stroke="${ink}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="${color}">
+<path d="M163 374Q118 412 121 482Q134 559 265 581L329 533Q329 479 291 421Z"/>
+<path fill="${cream}" d="M231 401Q195 437 198 477L218 463Q205 518 269 564L318 537L307 440Z"/>
+<path d="M201 238Q238 180 294 152Q313 183 293 278"/>
+<path fill="${ink}" d="M241 231L281 185L276 255Z" stroke="none"/>
+<path d="M96 328Q102 282 127 261Q92 201 104 118Q173 135 214 218Q235 215 255 203L251 222L271 216L265 234Q295 247 308 293Q313 313 350 325Q324 439 210 434Q124 431 71 384L94 379L53 348L91 346L66 318Z"/>
+<path d="M125 154Q139 223 160 242L190 227Q161 176 125 154" fill="${ink}" stroke="none"/>
+<path d="M76 358Q140 329 220 362Q285 390 315 317L349 328Q311 442 203 431Q135 428 79 386L108 381Z" fill="${cream}" stroke="none"/>
+<path d="M102 379L77 357M316 317Q289 386 219 361" fill="none" stroke-width="4"/>
+<ellipse cx="198" cy="328" rx="33" ry="16" stroke="none" fill="${second?'#ff5586':'#ff3967'}" transform="rotate(-8 198 328)"/>
+<path d="M179 335l5 -12m8 10l5 -12m8 10l5 -12" stroke-width="3.5"/>
+<path d="M213 288Q236 318 265 286" fill="none" stroke-width="10"/>
+${second?'<path d="M219 293l-14 -1m23 9l-12 5" stroke-width="6"/>':'<path d="M222 263q12 -10 23 -6" fill="none" stroke-width="6"/>'}
+<path d="M349 320Q344 309 324 315Q309 321 332 344Q342 350 349 320" fill="${ink}"/>
+<path d="M327 324l5 -2" stroke="white" stroke-width="4"/>
+<path d="M278 368Q298 393 329 353" stroke-width="5.5" fill="none"/>
+<path d="M126 290l9 -12m6 22l8 -11m-34 25l8 -9" fill="none" stroke-width="4.5"/>
+</g>`}
+const svg=(body,cl='')=>`<svg class="${cl}" viewBox="0 0 700 700" fill="none" aria-hidden="true">${body}</svg>`;
+const record=()=>`<circle cx="350" cy="350" r="290" fill="${ink}"/>`+Array.from({length:20},(_,i)=>`<circle cx="350" cy="350" r="${282-i*7}" stroke="${i%5==1?'#716078':'#453b50'}" stroke-width="1.8"/>`).join('')+`<g class="spin"><circle cx="350" cy="350" r="265" stroke="#fff9ee" stroke-opacity=".5" stroke-width="4" stroke-dasharray="75 21 9 720"/><circle cx="350" cy="350" r="246" stroke="#fff9ee" stroke-opacity=".32" stroke-width="12" stroke-dasharray="80 690"/></g><circle cx="350" cy="350" r="135" fill="${lime}"/><circle cx="350" cy="350" r="18" fill="${ink}"/>`
+function duo(tag=true){
+return svg(record()+`<g class="hug">${fox(orange)}<g transform="translate(700,0) scale(-1,1)">${fox(lilac,true)}</g>
+<g stroke="${ink}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M475 451Q442 502 336 466Q300 454 269 488C229 533 258 593 339 585Q475 591 546 491" fill="${lilac}"/>
+<path d="M158 470Q194 545 316 527C348 520 364 496 382 481Q431 440 461 479Q491 528 445 563Q376 620 257 602Q176 590 135 529" fill="${orange}"/>
+<path d="M350 510Q410 454 431 466Q462 469 466 504L456 538Q441 568 389 588Q365 569 379 532L345 538Z" stroke="none" fill="${ink}"/>
+<path d="M454 481q-20 -7 -32 11m41 8q-21 -6 -30 11" stroke="${cream}" stroke-width="4"/>
+<path d="M277 483Q310 453 340 471Q388 484 352 519L312 534L267 524Z" fill="${ink}" stroke="none"/>
+<path d="M333 474q16 6 13 20m-28 -18q12 6 11 19" stroke="${cream}" stroke-width="4" fill="none"/>
+</g></g><g class="beat">${heart(350,204,107,'#ff3153',-8)}</g>
+${star(89,101,64,lime,-10)+star(42,160,29,cream,8)+star(620,487,86,cream,12)+star(577,563,36,lime,4)+star(93,490,49,cream,-10)}
+<g stroke="${ink}" stroke-width="7" stroke-linecap="round"><path d="M77 256l-29 -14M73 278l-38 1M614 286l29 -13m-22 34l39 -2"/></g>
+${tag?`<g transform="rotate(13 555 125)">${burst(555,125,116,lime,16,.85)}<text x="555" y="146" font-size="66" text-anchor="middle" fill="${ink}" font-family="Arial,sans-serif" letter-spacing="-5" font-weight="1000">2026</text></g>`:''}`,'duo')}
+const logo=`<svg width="43" height="34" viewBox="0 0 46 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M3 11v5m8-11v18m8-13v21m8-21v21m8-26v18m8-12v5"/></svg>`
+function portrait(a){
+return svg(burst(350,350,330,a?orange:lime,24,.92)+`<g transform="translate(${a?683:17} -80) scale(${a?-1.48:1.48} 1.36)">${fox(a?lilac:orange,!!a)}</g>`+heart(a?112:580,205,127,'#ff3153',a?-13:13)+star(a?597:112,469,102)+star(a?557:162,556,46),'portrait')}
+const data={"A": [{"total": 9709, "texts": 8092, "words": 46089, "love": 202, "fox": 314, "miss": 101, "ven": 51, "audio": [[252, 4688, 60, "18.10"], [480, 14909, 324, "21.10"]], "ratings": [[["фыр", 314], ["хорошо", 245], ["люблю", 202], ["лисёнок", 163], ["сегодня", 104], ["сильно", 103], ["скучаю", 101], ["давай", 91], ["хочу", 72], ["ура", 70], ["какой", 64], ["буду", 62], ["думаю", 61], ["прям", 58], ["день", 56], ["конечно", 54], ["время", 52], ["ладно", 52], ["поэтому", 51], ["знаю", 50], ["лучше", 50], ["сколько", 49], ["вместе", 48], ["какая", 48], ["завтра", 47], ["пожалуйста", 45], ["всего", 45], ["делать", 44], ["один", 43], ["сделать", 43]], [["я", 1280], ["не", 1109], ["и", 1099], ["в", 1006], ["что", 826], ["на", 619], ["а", 607], ["как", 522], ["то", 510], ["все", 500], ["ты", 496], ["с", 412], ["это", 393], ["у", 367], ["да", 338], ["ну", 328], ["фыр", 314], ["тебя", 295], ["по", 282], ["так", 274], ["но", 268], ["мне", 264], ["хорошо", 245], ["меня", 233], ["же", 230], ["очень", 226], ["если", 222], ["к", 219], ["мы", 204], ["за", 202]]], "photo": 438, "months": [752, 1190, 1089, 665, 618, 673, 433, 403, 378, 2730, 461, 317]}, {"total": 9517, "texts": 7788, "words": 41931, "love": 182, "fox": 171, "miss": 110, "ven": 89, "audio": [[416, 14467, 61, "20.10"], [76, 3447, 147, "21.10"]], "ratings": [[["лисёнок", 206], ["хорошо", 195], ["люблю", 182], ["фыр", 171], ["сильно", 138], ["пиздец", 137], ["хочу", 132], ["скучаю", 110], ["давай", 100], ["домой", 71], ["сегодня", 71], ["ура", 67], ["знаю", 66], ["тобой", 65], ["буду", 62], ["пожалуйста", 60], ["вместе", 56], ["себе", 56], ["день", 54], ["делать", 53], ["ладно", 51], ["какой", 50], ["дома", 50], ["думаю", 49], ["ясь", 48], ["конечно", 47], ["самый", 46], ["один", 46], ["такое", 44], ["обидно", 43]], [["я", 1145], ["не", 1080], ["и", 987], ["в", 857], ["что", 709], ["очень", 567], ["ты", 563], ["на", 557], ["а", 496], ["все", 490], ["с", 452], ["тебя", 405], ["как", 400], ["то", 345], ["у", 329], ["ну", 310], ["это", 306], ["так", 286], ["да", 282], ["мне", 253], ["мы", 238], ["за", 225], ["меня", 223], ["по", 216], ["лисёнок", 206], ["хорошо", 195], ["еще", 191], ["если", 190], ["там", 189], ["нет", 185]]], "photo": 862, "months": [759, 1069, 987, 667, 528, 485, 463, 425, 543, 2734, 472, 385]}, {"total": 19226, "texts": 15880, "words": 88020, "love": 384, "fox": 485, "miss": 211, "ven": 140, "audio": [[668, 19155, 61, "20.10"], [556, 18356, 324, "21.10"]], "ratings": [[["фыр", 485], ["хорошо", 440], ["люблю", 384], ["лисёнок", 369], ["сильно", 241], ["скучаю", 211], ["хочу", 204], ["давай", 191], ["пиздец", 175], ["сегодня", 175], ["ура", 137], ["буду", 124], ["знаю", 116], ["какой", 114], ["домой", 113], ["день", 110], ["думаю", 110], ["пожалуйста", 105], ["вместе", 104], ["ладно", 103], ["конечно", 101], ["делать", 97], ["время", 92], ["тобой", 92], ["один", 89], ["лучше", 86], ["завтра", 85], ["всегда", 85], ["дома", 82], ["себе", 81]], [["я", 2425], ["не", 2189], ["и", 2086], ["в", 1863], ["что", 1535], ["на", 1176], ["а", 1103], ["ты", 1059], ["все", 990], ["как", 922], ["с", 864], ["то", 855], ["очень", 793], ["тебя", 700], ["это", 699], ["у", 696], ["ну", 638], ["да", 620], ["так", 560], ["мне", 517], ["по", 498], ["фыр", 485], ["меня", 456], ["но", 444], ["мы", 442], ["хорошо", 440], ["за", 427], ["если", 412], ["люблю", 384], ["еще", 374]]], "photo": 1300, "months": [1511, 2259, 2076, 1332, 1146, 1158, 896, 828, 921, 5464, 933, 702]}], "Q": {"1": [0, "01.01", "14:29", "Ты где?"], "112": [1, "03.01", "14:45", "давай, ты за мной зайдешь или там встретимся?"], "114": [0, "03.01", "14:48", "Давай заеду"], "966": [0, "19.01", "18:38", "Мы тогда навстречу с Веней к тебе пойдем"], "970": [1, "19.01", "18:40", "хорошо, лисёнок, спасибо, что встретите"], "1461": [1, "28.01", "11:02", "веня звонит, говорит домой идите"], "2385": [0, "12.02", "11:15", "Веня старается"], "3456": [0, "24.02", "14:19", "Хочется в баре посидеть только ради снеков к пиву"], "3457": [0, "24.02", "14:20", "И мяса"], "3458": [0, "24.02", "14:20", "И картошки фри"], "3460": [0, "24.02", "14:20", "Вот это бургер барный"], "4261": [0, "04.03", "13:29", "Фыр фыр"], "4262": [1, "04.03", "13:29", "фыр фыр"], "5781": [1, "29.03", "13:10", "веня пропылесосила крошки с пола"], "6930": [0, "23.04", "19:40", "Но пиво я почему-то не пью"], "7389": [0, "12.05", "20:06", "Пока для меня брак с тобой - это лучшее решение"], "7391": [0, "12.05", "20:06", "И я не приукрашиваю"], "7397": [1, "12.05", "20:06", "моё тоже"], "7398": [1, "12.05", "20:06", "любим тебя"], "7399": [0, "12.05", "20:07", "И я вас люблю"], "9156": [0, "11.06", "19:28", "Почему тебе нравится песня Tun?"], "9157": [1, "11.06", "19:28", "ну мы под неё сказали что мы встречаемся, а ещё она была на нашей свадьбе"], "9747": [1, "08.07", "08:59", "очень ты меня разозлил"], "9752": [1, "08.07", "09:00", "за 10 минут слился"], "9753": [1, "08.07", "09:35", "все ещё надеюсь что ты придёшь"], "9754": [1, "08.07", "09:35", "встретишь"], "9755": [1, "08.07", "09:35", "поцелуешь"], "10070": [0, "15.07", "10:30", "Решил поделиться. Люблю тебя и очень скучаю"], "10071": [1, "15.07", "10:31", "а я очень счастлива что ты так себя чувствуешь, мы тебя очень сильно любим и ждём и всегда всегда будем рядом"], "10254": [1, "23.07", "01:19", "Ярослав, хотите поменять тарифный план?"], "10255": [0, "23.07", "01:20", "Планирую поменять в июне-июле"], "10256": [1, "23.07", "01:21", "Но июль уже кончается, Ярослав"], "10258": [0, "23.07", "01:22", "А, вы про этот год. Я думал, что речь идёт про 2027"], "10493": [1, "06.08", "17:59", "давай скорее домой лисёнок, я нам кушать наложила, жду тебя"], "10860": [1, "11.08", "18:09", "спасибо тебе огромное за то, что ты у меня есть, за то что ты приехал сегодня, хотя я не просила и ты планировал побыть дома…"], "11409": [1, "08.09", "15:53", "давай встретимся у входа после пар"], "11411": [0, "08.09", "15:54", "Давай"], "12209": [1, "01.10", "16:24", "очень тебя жду у лисьего кафе"], "12838": [0, "17.10", "23:11", "А я с нетерпением жду встречи"], "12839": [1, "17.10", "23:11", "к твоему приезду приготовлю тыквенный пирог и курочку"], "12840": [1, "17.10", "23:11", "и побегу со всех лап тебя встречать"], "13216": [1, "18.10", "04:48", "держим тебя за лисьи лапы, лисёнок"], "13217": [1, "18.10", "04:48", "и целуем"], "13218": [1, "18.10", "04:48", "много много"], "13219": [0, "18.10", "04:48", "А я вас держу крепко"], "13220": [0, "18.10", "04:48", "И целую всех в лобик"], "13221": [0, "18.10", "04:48", "И обнимаю"], "13838": [0, "18.10", "22:28", "Продолжая тему про мужика: надо пить пиво"], "14746": [0, "20.10", "12:51", "И очень мне грустно от этого всего"], "14747": [1, "20.10", "12:51", "мне тоже очень грустно"], "14748": [1, "20.10", "12:51", "и обидно"], "14749": [1, "20.10", "12:51", "и злостно"], "14751": [1, "20.10", "12:51", "могли бы гулять и делать что то вместе"], "14757": [1, "20.10", "12:52", "все равно могли бы вместе поехать, обидно"], "15339": [0, "20.10", "23:05", "И Веня самая самая"], "16157": [0, "22.10", "13:22", "Магазин \"Жажда пива\""], "16191": [0, "22.10", "13:45", "Веня лучше всех живёт"], "17764": [1, "01.11", "20:15", "мне очень грустно и злостно. я тоже туда хотела. но решила дождаться когда мы увидимся и спросить тебя"], "17767": [0, "01.11", "20:16", "Я тебя задел и не должен был так поступать"], "19007": [1, "17.12", "13:53", "мне обидно что я изначально тебе все сказала что главное чтоб работало"], "19012": [1, "17.12", "13:58", "я тебя очень люблю"], "19014": [1, "17.12", "13:58", "какая разница какая оценка"], "19015": [1, "17.12", "13:58", "ты старался месяц ради меня"], "19016": [1, "17.12", "13:58", "мне с тобой очень повезло"], "19020": [1, "17.12", "13:58", "и я тебя очень очень ценю"], "19022": [1, "17.12", "13:59", "ты у меня самый лучший муж на свете"]}, "dates": [["03.01", "Заехать за Лисёнком"], ["12.01", "У раздевалки"], ["14.01", "Внизу в здании"], ["16.01", "В атриуме"], ["19.01", "Выйти навстречу с Веней"], ["04.02", "Напротив Лисьего кафе"], ["06.02", "Вместе до Курской"], ["09.02", "В атриуме"], ["12.02", "Подождать и поехать вместе"], ["15.02", "Там, где кофе"], ["18.02", "Навстречу после тренировки"], ["21.02", "У Вышки"], ["23.02", "Прогулка с Веней"], ["06.03", "Передать ноутбук у зеркала"], ["15.03", "Выйти по дороге к метро"], ["25.04", "У окна в атриуме"], ["27.05", "Справа у Лисьего кафе"], ["29.05", "С Веней, вместе на прогулку"], ["22.06", "Выйти из вагона"], ["02.07", "Решить, где встретиться после дороги"], ["11.08", "Забрать из студии"], ["17.08", "По пути к музею"], ["08.09", "У входа после пар"], ["30.09", "У магазина"], ["01.10", "Ждать у Лисьего кафе"], ["23.10", "После прилёта"], ["24.10", "«Иду к тебе»"]]};
+const sparks=[[1,"03.01","14:49"],[0,"03.01","14:49"],[0,"04.01","10:20"],[1,"04.01","10:24"],[0,"05.01","15:27"],[1,"05.01","15:27"],[1,"06.01","12:45"],[0,"06.01","12:45"],[0,"08.01","18:37"],[1,"08.01","18:38"],[0,"16.01","15:47"],[0,"16.01","16:06"],[1,"16.01","16:06"],[1,"16.01","16:50"],[1,"16.01","16:51"],[0,"16.01","17:10"],[1,"19.01","18:40"],[0,"19.01","18:40"],[1,"20.01","14:49"],[0,"20.01","14:50"],[1,"21.01","12:36"],[0,"21.01","12:37"],[1,"21.01","16:45"],[0,"21.01","16:49"],[1,"21.01","17:03"],[0,"21.01","17:30"],[0,"21.01","19:11"],[0,"27.01","11:41"],[1,"27.01","11:47"],[0,"27.01","15:35"],[1,"27.01","15:35"],[1,"27.01","20:25"],[0,"27.01","20:26"],[1,"29.01","18:08"],[0,"29.01","18:08"],[0,"31.01","18:17"],[0,"01.02","11:48"],[1,"01.02","11:48"],[1,"02.02","14:08"],[0,"02.02","14:08"],[0,"04.02","16:15"],[1,"06.02","13:54"],[0,"06.02","14:07"],[1,"06.02","15:46"],[0,"06.02","16:11"],[1,"06.02","16:24"],[0,"06.02","16:25"],[1,"09.02","09:53"],[1,"09.02","15:15"],[0,"09.02","15:16"],[1,"09.02","15:17"],[0,"09.02","15:17"],[0,"09.02","15:50"],[1,"12.02","06:30"],[0,"12.02","06:31"],[1,"12.02","08:58"],[0,"12.02","09:00"],[1,"13.02","11:43"],[0,"13.02","11:43"],[0,"15.02","07:17"],[1,"15.02","07:18"],[0,"15.02","11:40"],[1,"15.02","13:38"],[0,"15.02","13:38"],[0,"17.02","18:20"],[1,"19.02","13:49"],[0,"19.02","13:50"],[1,"19.02","13:50"],[1,"19.02","14:41"],[0,"19.02","14:43"],[1,"19.02","18:44"],[0,"19.02","18:44"],[0,"23.02","15:42"],[1,"23.02","15:42"],[1,"23.02","17:28"],[0,"23.02","17:28"],[0,"24.02","10:57"],[1,"24.02","10:57"],[0,"28.02","19:25"],[1,"28.02","19:26"],[1,"28.02","19:47"],[0,"28.02","19:47"],[0,"28.02","19:57"],[1,"28.02","19:57"],[1,"28.02","20:05"],[0,"28.02","20:06"],[0,"02.03","11:10"],[1,"02.03","11:11"],[1,"02.03","12:33"],[0,"02.03","12:33"],[0,"02.03","15:54"],[0,"02.03","17:51"],[1,"03.03","15:53"],[0,"04.03","13:29"],[1,"04.03","13:29"],[1,"04.03","14:29"],[0,"04.03","14:29"],[0,"04.03","15:02"],[1,"04.03","15:04"],[0,"04.03","15:11"],[1,"04.03","15:11"],[0,"05.03","13:01"],[1,"05.03","13:03"],[0,"05.03","13:04"],[0,"08.03","19:51"],[0,"10.03","14:06"],[1,"10.03","14:19"],[0,"10.03","14:19"],[0,"10.03","15:50"],[0,"12.03","15:56"],[1,"12.03","15:56"],[1,"12.03","17:02"],[0,"12.03","17:03"],[1,"12.03","18:51"],[0,"12.03","18:53"],[1,"12.03","20:13"],[0,"12.03","20:14"],[0,"13.03","13:07"],[0,"15.03","09:02"],[1,"15.03","09:02"],[0,"15.03","11:04"],[1,"15.03","11:04"],[1,"15.03","11:47"],[0,"15.03","11:51"],[0,"16.03","10:47"],[0,"19.03","11:46"],[1,"19.03","11:50"],[0,"19.03","19:36"],[0,"20.03","15:22"],[1,"20.03","15:22"],[0,"26.03","08:21"],[1,"26.03","14:28"],[1,"15.04","12:04"],[0,"15.04","12:04"],[0,"21.04","09:36"],[0,"21.04","12:32"],[0,"21.04","13:19"],[0,"22.04","15:48"],[1,"22.04","15:48"],[0,"23.04","11:36"],[1,"23.04","18:04"],[1,"23.04","18:04"],[1,"23.04","18:05"],[0,"25.04","12:51"],[1,"25.04","12:52"],[0,"12.05","20:07"],[1,"22.05","14:57"],[0,"22.05","16:01"],[1,"22.05","16:02"],[0,"27.05","14:43"],[1,"27.05","14:43"],[1,"27.05","15:56"],[0,"27.05","15:56"],[1,"27.05","16:17"],[0,"27.05","16:17"],[1,"27.05","17:15"],[0,"27.05","17:15"],[1,"27.05","17:15"],[0,"27.05","19:40"],[0,"27.05","23:38"],[1,"28.05","16:37"],[0,"29.05","16:08"],[1,"29.05","16:08"],[0,"29.05","16:56"],[1,"29.05","16:57"],[0,"03.06","20:20"],[1,"03.06","20:21"],[1,"05.06","11:38"],[0,"05.06","11:50"],[0,"05.06","12:01"],[0,"05.06","12:47"],[1,"05.06","16:03"],[0,"05.06","16:03"],[1,"05.06","18:58"],[1,"15.06","20:55"],[1,"15.06","20:55"],[0,"15.06","20:55"],[1,"16.06","08:49"],[0,"16.06","10:01"],[1,"19.06","08:00"],[1,"22.06","15:08"],[0,"22.06","15:08"],[1,"02.07","09:23"],[0,"02.07","09:24"],[1,"02.07","09:54"],[0,"02.07","09:54"],[0,"10.07","07:48"],[1,"10.07","07:50"],[0,"10.07","09:47"],[0,"11.07","22:39"],[1,"11.07","22:39"],[0,"13.07","14:54"],[0,"14.07","19:40"],[1,"14.07","20:07"],[1,"15.07","09:26"],[0,"15.07","09:26"],[0,"15.07","10:30"],[0,"06.08","16:19"],[1,"07.08","11:47"],[0,"07.08","11:47"],[1,"10.08","23:53"],[1,"10.08","23:53"],[0,"11.08","10:15"],[1,"11.08","10:15"],[1,"11.08","18:09"],[0,"15.08","16:57"],[0,"15.08","16:58"],[1,"17.08","08:18"],[0,"17.08","08:19"],[1,"08.09","14:13"],[0,"08.09","15:50"],[1,"08.09","15:50"],[1,"08.09","15:51"],[0,"08.09","15:51"],[0,"09.09","12:23"],[1,"09.09","12:24"],[1,"10.09","10:50"],[0,"10.09","10:50"],[0,"10.09","14:16"],[0,"11.09","13:07"],[1,"11.09","13:16"],[1,"11.09","13:25"],[1,"11.09","17:17"],[1,"15.09","14:47"],[0,"15.09","14:52"],[1,"15.09","14:53"],[0,"15.09","14:53"],[1,"18.09","15:17"],[0,"18.09","15:18"],[0,"18.09","17:22"],[1,"23.09","08:40"],[0,"23.09","08:40"],[1,"01.10","14:54"],[0,"01.10","15:04"],[1,"01.10","16:21"],[0,"01.10","16:23"],[1,"14.10","08:28"],[0,"14.10","08:28"],[0,"17.10","19:05"],[1,"17.10","19:05"],[1,"17.10","19:06"],[0,"17.10","19:14"],[1,"17.10","19:34"],[0,"17.10","19:34"],[0,"17.10","19:37"],[1,"17.10","20:54"],[0,"17.10","20:59"],[1,"17.10","21:27"],[0,"17.10","21:27"],[1,"17.10","21:50"],[0,"17.10","23:10"],[0,"17.10","23:25"],[1,"17.10","23:25"],[1,"17.10","23:40"],[1,"17.10","23:41"],[1,"17.10","23:41"],[1,"17.10","23:41"],[1,"17.10","23:41"],[0,"17.10","23:42"],[1,"17.10","23:43"],[1,"17.10","23:45"],[0,"17.10","23:46"],[1,"17.10","23:46"],[1,"17.10","23:47"],[0,"18.10","00:09"],[1,"18.10","00:09"],[1,"18.10","00:14"],[0,"18.10","00:17"],[0,"18.10","00:26"],[0,"18.10","00:27"],[1,"18.10","00:27"],[0,"18.10","03:32"],[1,"18.10","03:32"],[1,"18.10","03:38"],[0,"18.10","03:39"],[1,"18.10","03:39"],[1,"18.10","03:41"],[0,"18.10","03:42"],[0,"18.10","04:29"],[1,"18.10","04:30"],[1,"18.10","04:41"],[0,"18.10","04:42"],[0,"18.10","04:48"],[0,"18.10","09:50"],[0,"18.10","12:30"],[0,"18.10","15:37"],[1,"18.10","15:37"],[0,"18.10","16:19"],[1,"18.10","16:19"],[1,"18.10","16:24"],[0,"18.10","16:33"],[0,"18.10","17:13"],[1,"18.10","17:13"],[1,"18.10","17:40"],[1,"18.10","17:41"],[0,"18.10","17:41"],[0,"18.10","17:56"],[0,"18.10","18:55"],[0,"18.10","20:31"],[0,"18.10","22:36"],[1,"18.10","22:44"],[0,"18.10","22:59"],[1,"18.10","23:00"],[0,"18.10","23:02"],[0,"19.10","08:26"],[1,"19.10","08:26"],[0,"19.10","09:19"],[0,"19.10","12:18"],[0,"19.10","12:21"],[1,"19.10","12:21"],[1,"19.10","12:21"],[1,"19.10","15:12"],[0,"19.10","15:13"],[1,"19.10","15:54"],[0,"19.10","16:09"],[1,"19.10","18:40"],[0,"19.10","18:40"],[1,"19.10","19:32"],[1,"19.10","20:59"],[0,"20.10","00:25"],[1,"20.10","00:25"],[0,"20.10","06:49"],[0,"20.10","09:10"],[0,"20.10","11:28"],[0,"20.10","12:50"],[1,"20.10","12:54"],[0,"20.10","12:54"],[1,"20.10","14:16"],[0,"20.10","14:22"],[1,"20.10","14:37"],[1,"20.10","16:30"],[0,"20.10","17:11"],[1,"20.10","17:11"],[0,"20.10","18:25"],[1,"20.10","18:26"],[0,"20.10","18:45"],[0,"20.10","18:45"],[0,"20.10","20:00"],[0,"20.10","22:57"],[0,"20.10","23:05"],[0,"20.10","23:09"],[0,"20.10","23:10"],[1,"21.10","08:47"],[0,"21.10","12:08"],[1,"21.10","12:08"],[0,"21.10","16:09"],[1,"21.10","16:09"],[1,"21.10","16:23"],[1,"21.10","18:14"],[1,"22.10","00:52"],[0,"22.10","17:36"],[1,"22.10","17:37"],[0,"22.10","18:21"],[1,"22.10","22:57"],[1,"23.10","01:17"],[1,"23.10","01:18"],[0,"23.10","01:18"],[1,"23.10","01:22"],[0,"23.10","14:00"],[0,"23.10","14:00"],[0,"23.10","16:14"],[1,"23.10","16:14"],[0,"23.10","16:14"],[1,"23.10","16:14"],[0,"26.10","16:14"],[0,"01.11","15:49"],[1,"01.11","15:49"],[1,"04.11","23:03"],[0,"04.11","23:03"],[1,"05.11","14:57"],[0,"05.11","14:57"],[0,"19.11","13:19"],[0,"19.11","16:14"],[1,"19.11","16:14"],[0,"04.12","09:39"],[1,"04.12","09:39"],[0,"04.12","11:38"],[1,"07.12","11:39"],[0,"07.12","11:39"],[1,"17.12","13:58"],[1,"17.12","14:13"],[1,"18.12","07:25"],[0,"18.12","13:21"],[0,"18.12","13:21"]],duets=[["15.02", "14:52", 0, 5], ["28.02", "19:54", 0, 6], ["04.03", "13:29", 0, 3], ["10.07", "09:47", 0, 301], ["11.08", "10:15", 0, 4], ["15.08", "15:11", 0, 3], ["15.09", "14:53", 0, 4], ["20.10", "00:20", 0, 14], ["20.10", "14:23", 0, 30], ["21.10", "11:55", 0, 110], ["22.10", "12:35", 0, 8], ["01.11", "15:29", 0, 15]];Object.assign(data.Q,{"2119": [1, "09.02", "15:15", "я с тобой лисёнок"], "8438": [1, "05.06", "11:30", "я с тобой"], "8739": [1, "05.06", "15:54", "я рядом лисёнок, все в порядке"], "12204": [1, "01.10", "16:21", "я рядышком"], "12926": [1, "17.10", "23:41", "я всегда рядом в твоем кармашке"], "18269": [1, "19.11", "15:24", "я с тобой и веня с тобой"], "10261": [1, "23.07", "01:23", "Записали, Ярослав"], "10262": [1, "23.07", "01:23", "Отправим вам напоминание"], "9953": [1, "14.07", "01:06", "я думала четкие поцы встречают девушек 🙄"], "9954": [0, "14.07", "01:06", "Я жду тебя за гаражами, малышка"], "9956": [1, "14.07", "01:07", "ждун лол"], "9957": [1, "14.07", "01:07", "оке"], "9754": [1, "08.07", "09:35", "встретишь"], "19011": [1, "17.12", "13:57", "лисёнок"], "13222": [1, "18.10", "04:49", ""]});
+const $=q=>document.querySelector(q),{A,Q,dates}=data,names=['Ярослав','Лисёнок','Вместе'],[ya,li,all]=A,fmt=n=>n.toLocaleString('ru-RU'),pad=n=>('0'+n).slice(-2),duration=n=>[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(pad).join(':'),monthNames='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+const paths={play:'M5 3L21 12L5 21Z',chapters:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',mute:'M3 9h4l5 -5v16l-5 -5H3zM16 9l6 6m0 -6l-6 6',sound:'M3 9h4l5 -5v16l-5 -5H3zM16 8q4 4 0 8M19 5q7 7 0 14',back:'M15 5l-7 7 7 7',next:'M9 5l7 7 -7 7',close:'M5 5l14 14M19 5L5 19',heart:'M12 21C-8 9 5 -1 12 7C19 -1 32 9 12 21Z',again:'M3 9A9 9 0 1 1 4 17M3 3v6h6'};
+const icon=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${['heart','play','chapters'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="${k=='chapters'?0:2.1}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`
+const pages=[
+ ['Обложка',pink,ink,lime],['Кто написал больше',lime,ink,pink],['Ваш октябрь','#5935ef',cream,lime],['Слова года','#ff773e',ink,lime],['Пароль для своих','#241445',cream,pink],['Ярослав','#ffacdf',ink,lime],['Лисёнок','#ff8a30',ink,lilac],['Кружки','#5c35f1',cream,lime],['Голосовые','#ffe449',ink,pink],['Договорились встретиться','#f797da',ink,lime],['Пивная премия','#ffb81c',ink,'#ccff72'],['Веня','#bca6ff',ink,lime],['Ночная смена','#211648',cream,'#b5abff'],['Кто это написал?','#d0ff44',ink,pink],['Самые злые дни','#ff5039',ink,'#ffd164'],['Самые нежные слова','#ffb8e4',ink,'#c8afff'],['Ваша песня','#522ce9',cream,lime],['Ночная техподдержка','#ff9555',ink,lime],['Ещё одну минуту','#211648',cream,'#d7c0ff'],['Сердце из слов','#1d0e37',cream,pink],['Я рядышком',pink,ink,lime]
+]
+let index=0,mode=0,who=2,month=9,rankMode=0,quiz=0,answered=[],sub=0;
+const panel=s=>`<section class="paper">${s}</section>`,tally=(a,b)=>`<div class="tally"><span>${a}</span><strong>${b}</strong></div>`,copy=(k,h,p='',more='')=>`<div><div class="kicker">${k}</div><h2>${h}</h2>${p?'<p>'+p+'</p>':''}${more}</div>`,digit=s=>`<div class="digit">${s}</div>`,button=(text,action,cl='pill')=>`<button class="${cl}" onclick="${action}">${text}</button>`,action=(text,fn)=>'<div class="row action">'+button(text,fn)+'</div>',small=s=>`<small>${s}</small>`,switcher=(choices,active,key)=>`<div class="switch">${choices.map((s,i)=>`<button type="button" class="${i===active?'on':''}" aria-pressed="${i===active}" onclick="change('${key}',${i},this)">${s}</button>`).join('')}</div>`;
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function bubbles(...ids){return '<div class="speech">'+ids.map(i=>{let [a,d,t,s]=Q[i];return `<div class="bubble b${a}"><span class="time">${names[a]} · ${d} · ${t}</span>${escapeText(s)}</div>`}).join('')+'</div>'}
+function change(k,v,btn){
+ const i=[...document.querySelectorAll('.scene .switch')].indexOf(btn?.parentNode)
+ if(k=='who')who=[2,0,1][v];if(k=='rankMode')rankMode=v;if(k=='month')month=v;if(k=='sub')sub=v;if(k=='mode')mode=v;
+ render(false);let focus=k=='month'?$('.chart .on'):document.querySelectorAll('.scene .switch')[i]?.children[v];focus?.focus({preventScroll:true})
+}
+const modal=$('#modal');
+function openBox(title,body){stopAuto();
+ modal.innerHTML=`<div class="dhead"><h3 id="modalName">${title}</h3><button class="circle" aria-label="Закрыть" onclick="modal.close()">${icon('close')}</button></div><div class="inside">${body}</div>`
+ if(!modal.open)modal.showModal();modal.scrollTop=0;document.body.style.overflow='hidden'
+}
+modal.onclose=()=>document.body.style.overflow='';modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+function chapters(){openBox('Все главы',pages.map(([s,c],i)=>`<button class="tally" onclick="jump(${i})"><i class="dot" style="background:${c}"></i><span>${s}</span><b>${i===index?'●':pad(i+1)}</b></button>`).join('')+action('Как считали','method()'))}
+function method(){openBox('Как считали',`
+<p><b>1 января — 19 декабря 2026</b><br>Четыре страницы одного экспорта Telegram. Время указано как в чате. 19 226 уникальных сообщений. Служебные записи пропущены. Автор сообщения без подписи тот же, что у предыдущей реплики в группе.</p>
+<p><b>Кто больше писал</b><br>В общем счёте есть фото, стикеры и другие вложения, включая 647 пересылок. Для текстов взяты только сообщения с текстом или подписью без пометки о пересылке. Вставленный вручную текст остаётся в подсчёте.</p>
+<p><b>Слова</b><br>Считаем последовательности русских и латинских букв без ссылок с http, https и www. Регистр не важен, «ё» и «е» объединены. Разные формы считаются отдельно. В режиме «Избранные» убраны слова короче трёх букв и частые общие слова по списку. В «Все слова» фильтра нет. Фразы вроде «фыр фыр» считаются целыми сообщениями.</p>
+<p><b>Звук и видео</b><br>Сложили фактические длительности файлов, округлили итог до секунды. В зачёте отправителя есть и пересланные записи — четыре кружка и два голосовых на двоих. Содержание аудио и видео не расшифровывалось.</p>
+<p><b>Ночи и встречи</b><br>Ночь длится с 00:00 до 05:59. Оба должны написать хотя бы раз. Для встреч вручную отобраны эпизоды, где вы уточняете место, время или договариваетесь подождать друг друга. Отменённые и неясные планы пропущены. Это оценка по тексту.</p>
+<p><b>Цитаты</b><br>Сохранены авторская орфография и время. В подборках есть пропуски между репликами, многоточие в конце длинной цитаты отмечает сокращение. Эмоциональные главы — редакторский выбор. Музыка в приложении — отдельный инструментальный мотив.</p>
+<p>Свайп или стрелки перелистывают главы. Пробел ставит показ на паузу и возобновляет его. Клавиша M управляет музыкой. Если в системе включено уменьшение движения, показ начинается в ручном режиме. В финальном сердце каждый огонёк отмечает одно употребление слова «люблю», независимо от контекста.</p>`)}
+function meetings(){openBox('Где вы встречались',`<p>27 эпизодов по переписке. Повторные уточнения одного плана объединены. Это не число состоявшихся свиданий.</p>`+dates.map(([d,s])=>`<div class="tally"><b>${d}</b><span>${s}</span></div>`).join(''))}
+function ratings(n){return '<div class="ranking">'+A[who].ratings[rankMode].slice(0,n).map(([s,c],i)=>tally('<b>'+pad(i+1)+'</b>'+s,fmt(c))).join('')+'</div>'}
+function moreWords(){openBox(names[who]+' · топ-30',`<p>${rankMode?'Все слова':'Избранные слова'} · число употреблений</p>`+ratings(30))}
+function beer(){openBox('Пивная хроника',`<p><b>24 февраля · Ярослав</b><br>Снеки, мясо и картошка фри. Вся причина зайти в бар.</p><p><b>24 марта · Лисёнок</b><br>Пиво попало в шуточный тест про пятничный вечер.</p><p><b>23 апреля · оба</b><br>Сравнение с баней и ответ Ярослава «Но пиво я почему-то не пью».</p><p><b>5 июня · Лисёнок</b><br>Три упоминания в обсуждении чужой истории. Ещё четыре из пересланных сообщений в счёт не вошли.</p><p><b>18 октября · Ярослав</b><br>«Продолжая тему про мужика: надо пить пиво». Конкретного плана на двоих нет.</p><p><b>22 октября · Ярослав</b><br>Магазин «Жажда пива».</p><p>Проверены формы слова «пиво» в тексте. Поход в бар сам по себе ничего не говорит о том, что было в бокалах.</p>`)}
+function compare(){
+ const k=['total','texts','words'][mode],values=[ya[k],li[k]],pc=values[0]/all[k]*100
+ return copy('Весь год в одном чате',digit(fmt(all[k]))+['сообщений','с текстом','слов'][mode],['Ярослав вырвался вперёд на 192 сообщения. Почти ничья.','Ярослав написал на 304 сообщения больше. Здесь только тексты и подписи без пересылок.','Ярослав написал на 4 158 слов больше. А по числу фото Лисёнок впереди почти вдвое.'][mode],switcher(['Всё','Тексты','Слова'],mode,'mode'))+panel(`<div class="meta">Кто больше писал</div><div class="mix"><div style="width:${pc}%">${pc.toFixed(1).replace('.',',')}%</div><div>${(100-pc).toFixed(1).replace('.',',')}%</div></div>`+tally('Ярослав',fmt(values[0]))+tally('Лисёнок',fmt(values[1]))+small('Первая фотография года пришла от Лисёнка. Первый текст от Ярослава — «Ты где?»'))
+}
+function calendar(){return copy('Самый шумный месяц','Октябрь<br>на двоих','5 464 сообщения за месяц. У Лисёнка 2 734, у Ярослава 2 730. В самый разговорчивый день, 18 октября, вы отправили 961 сообщение.',small('Чат был активен 326 дней из 353. Первая серия без пропусков длилась 80 дней, с 1 января по 21 марта.'))+panel(`<div class="meta">${monthNames[month]} · ${fmt(all.months[month])} сообщений</div><div class="chart">${all.months.map((n,i)=>`<button class="${month===i?'on':''}" aria-label="${monthNames[i]} — ${n}" aria-pressed="${month===i}" onclick="change('month',${i},this)"><i style="height:${n/5464*84}%"></i>${'ЯФМАМИИАСОНД'[i]}</button>`).join('')}</div>`+tally('Ярослав',fmt(ya.months[month]))+tally('Лисёнок',fmt(li.months[month]))+small('Нажмите на месяц. Декабрь — по 19-е число.'))}
+function words(){return copy('Словарь на двоих','Ваш топ<br>слов','Среди избранных слов у обоих на третьем месте «люблю».',switcher(['Вместе','Ярослав','Лисёнок'],[2,0,1].indexOf(who),'who')+'<br>'+switcher(['Избранные','Все слова'],rankMode,'rankMode')+small(rankMode?'Без фильтра, включая предлоги и местоимения.':'Без коротких и частых общих слов. Считаем каждое употребление.'))+panel(ratings(7)+action('Открыть топ-30','moreWords()'))}
+function profile(a){return copy(a?'Первая на связи':'Мастер коротких вопросов',names[a],a?'Ты открывала день первым сообщением 191 раз. Ярослав — 135. А когда ты скучаешь, у тебя есть любимый усилитель.':'«Как ты?» и «Ты как?» — 44 отдельных сообщения. А если ответ нужен на лисьем, у тебя есть фирменная фраза.',small(a?'«Очень» встречается 567 раз. Фразу «я очень скучаю» ты отправила 17 раз, Ярослав — один.':'103 раза ты отправлял «Фыр фыр» отдельным сообщением. А ещё 47 раз писал просто «Люблю тебя».')+action('Мои слова','myWords('+a+')'))+`<div>${portrait(a)}<div class="badge" role="button" tabindex="0" aria-label="Любимая фраза" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click()}" onclick="stopAuto();pop(this,index===5?'фыр':'очень');chime(1)">${a?'«очень очень»':'«Фыр фыр»'}</div></div>`}
+function myWords(a){who=a;rankMode=0;moreWords()}
+
+const questions=[ [15339,'У Ярослава для Вени нашлось ещё одно «самая».'],[10493,'Это Лисёнок звала Ярослава домой к ужину.'],[10254,'Так в 01:19 началась ночная смена техподдержки.'],[16157,'К категории «пиво» неожиданно добавился нейминг.'],[12840,'А ещё в плане были тыквенный пирог и курочка.'] ]
+function guess(a){if(answered[quiz]===undefined){answered[quiz]=a;render(false)}}
+function quizPage(){
+ let [id,note]=questions[quiz],[a,d,t,s]=Q[id],done=answered[quiz]!==undefined,score=answered.filter((ans,i)=>ans===Q[questions[i][0]][0]).length;
+ return copy('Игра · '+(quiz+1)+' из 5','Кто это<br>написал?',done?(answered[quiz]===a?'Точно! ':'Это '+names[a]+'. ')+note:'Угадайте автора реплики, пока имя скрыто.',small('Угадано '+score+' из '+answered.length))+panel(`<div class="meta">${done?names[a]+' · ':''}${d} · ${t}</div><h3 style="margin:.75em 0;line-height:1.04">«${s}»</h3><div class="row action">${done?(quiz<4?button('Следующая реплика','quiz++;render(false)','pill solid'):button('Сыграть заново','quiz=0;answered=[];render(false)')):button('Ярослав','guess(0)')+button('Лисёнок','guess(1)')}</div>`)}
+const heat=[['За десять минут','Планы поменялись в последний момент. А через 35 минут после «за 10 минут слился» прозвучало совсем другое.',[9747,9752,9753,9754,9755]],['В разных городах','Ярославу в поездке тяжело. Лисёнку обидно, что они не поехали вместе.',[14746,14747,14749,14757]],['«Я тоже туда хотела»','Лисёнок хотела пойти вместе. Уже через минуту Ярослав признал, что задел Лисёнка.',[17764,17767]]];
+const love=[['Между остановками','Пока вы уточняли, кто на каком автобусе, Ярослав успел сказать главное. Лисёнку хватило двух слов.',[7389,7391,7397]],['Просто приехал','Она не просила. Он собирался остаться дома. Вечером она написала ему об этом.',[10860]],['Лисьи лапы','До пяти утра оставалось двенадцать минут. Вы всё ещё обнимались через экран.',[13216,13219,13220,13221]],['Пять минут','В 13:53 вы расстроились из-за оценки за игру. В 13:58 Лисёнок уже говорила о том, что для неё важнее.',[19014,19015,19016,19022]]];
+function emotions(warm){let set=warm?love:heat,[title,p,ids]=set[sub];return copy(warm?'Самые трогательные':'Самые злые переписки',title,p,switcher(set.map(x=>Q[x[2][0]][1]),sub,'sub')+small('Нажмите на дату, чтобы сменить эпизод.'))+bubbles(...ids)}
+function scene(){
+ switch(index){
+ case 0:return `<div><div class="stamp">Ярослав ${icon('heart')} Лисёнок</div><h1>Наш год<br><span>в чате<svg viewBox="0 0 450 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 28Q164 -5 438 12Q455 14 436 18Q145 21 9 37Z" fill="${cream}"/></svg></span></h1><div class="row launch">${button(icon('play')+(coverMuted?'Смотреть итоги':'Смотреть со звуком'),'startStory(!coverMuted)','pill play')}${button(coverMuted?'Со звуком':'Без звука','startStory(coverMuted)','quiet')}</div></div><div class="art"><button onclick="hugMe(this)" aria-label="Обнять лисят">${duo()}</button></div>`
+ 
+case 1:return compare()
+ case 2:return calendar()
+ case 3:return words()
+ case 4:return exchange()
+case 5:case 6:return profile(index-5)
+ case 7:case 8:return audioChapter(index-7)
+ case 9:return copy('«Ты где?»',digit('27')+'встреч в планах','У входа после пар. У зеркала в атриуме. «там где кофе». А в пять разных дней вы вспоминали место с идеальным для вас названием — Лисье кафе.',action('Где вы договаривались встретиться','meetings()')+small('Оценка по тексту. Уточнения одной встречи объединены.'))+'<div class="compact">'+trail()+bubbles(11409,11411,12209)+'</div>'
+ case 10:return copy('Пивная премия','Картошка<br>победила','Лисёнок упомянула пиво 5 раз, Ярослав — 4. Договорённостей выпить вместе в тексте нет. Зато в феврале Ярослав очень точно знал, зачем идти в бар.',action('Все 9 упоминаний','beer()')+small('Нажмите на картошку.'))+'<div class="compact"><button class="ill" aria-label="Подбросить картошку" onclick="fried()">'+orders()+'</button>'+bubbles(3456,3457,3458)+'</div>'
+ case 11:return copy('Лучшая роль второго плана','Веня<br>звонит','По версии Лисёнка, Веня умеет звонить домой и пылесосить. У Ярослава есть своя теория о том, как ей живётся.',action('Ещё звонок','callVenya()')+small('140 упоминаний имени в пяти падежных формах. Лисёнок — 89, Ярослав — 51.'))+'<div><button class="ill" aria-label="Ответить Вене" onclick="callVenya()">'+telephone()+'</button><div id="caller" aria-live="polite">'+bubbles(1461)+'</div></div>'
+ case 12:return copy('Самые поздние переписки',timeDial(),'В ночь на 18 октября после полуночи вы отправили 247 сообщений. Последним был кружок Лисёнка. А за минуту до него вы держали друг друга за лапы.',action('Прочитать диалог','night()'))+panel('<div class="meta">Позже всего закончили</div>'+[['18 октября · 247','04:49'],['20 октября · 42','03:00'],['12 октября · 5','02:54'],['8 ноября · 7','02:44'],['24 октября · 4','02:30']].map(x=>tally(...x)).join('')+small('Дата, число сообщений и время последнего. В зачёте 21 ночь, когда с 00:00 до 05:59 написали оба. Паузы возможны.'))
+ 
+case 13:return quizPage()
+ case 14:case 15:return emotions(index===15)
+ case 16:return copy('Песня года',digit('Tun'),'В июне Ярослав спросил, почему Лисёнку нравится эта песня. Оказалось, она помнит сразу два ваших начала.',small('11 июня · 19:28')+small('Кнопка звука включает инструментальный фон. Сама песня в альбом не входит.'))+`<div><div class="mini" style="width:44%;margin:0 auto">${svg(record()+heart(350,350,181))}</div>${bubbles(9156,9157)}</div>`
+ case 17:return scriptPage()
+ case 18:return midnight()
+ case 19:return loveScene()
+ case 20:return copy('1 января · Ярослав · «Ты где?»','«я всегда<br>рядом в твоем<br>кармашке»','Лисёнок, 17 октября в 23:41. Две фразы из разных дней сложились в один разговор.',`<div class="row action">${button(icon('again')+'Сначала','jump(0)','pill solid')}${button('Ещё про «рядом»','encore()')}</div>`)+`<div class="art"><button aria-label="Обнять лисят" onclick="hugMe(this)">${duo(false)}</button></div>`
+ }}
+
+function night(){openBox('18 октября · 04:48','<div style="padding:14px 0">'+bubbles(13216,13217,13218,13219,13220,13221)+'</div>')}
+function encore(){openBox('На расстоянии одного сообщения','<div style="padding:14px 0">'+bubbles(1,2119,8739,12204,12926,13219,18269)+'</div>')}
+function ripple(){
+ let c=index===0||index===20?'#ff509d':pages[index][2],f=index===0||index===20;
+ return `<svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" opacity="${f?.51:.09}" aria-hidden="true">${Array.from({length:11},(_,i)=>`<path d="M${700+i*42} -140C${1080+i*70} 150 ${600+i*38} 290 ${955+i*48} 545S${1240+i*51} 910 ${960+i*39} 1050" stroke="${c}" stroke-width="${8+i*.8}"/>`).join('')}${Array.from({length:6},(_,i)=>`<path d="M-50 ${530+i*40}Q${120-i*25} 604 ${156-i*44} 755T${612-i*57} 962" stroke="${c}" stroke-width="11"/>`).join('')}</svg>`
+}
+function render(full=true){
+ let [name,bg,fg,pop]=pages[index],s=document.documentElement.style;
+ s.setProperty('--bg',bg);s.setProperty('--fg',fg);s.setProperty('--pop',pop);
+ $('meta[name=theme-color]').content=bg;
+ if(full){$('#backdrop').innerHTML=scenery();$('#content').innerHTML='<div class="scene '+(index===0?'hero':'')+'">'+scene()+'</div>'}
+ else $('.scene').innerHTML=scene()
+ $('footer').innerHTML=index===0?`<span class="coverFoot">1 января — 19 декабря 2026</span>${button('Как считали','method()','method')}`:`<span class="count">${pad(index+1)} / ${pages.length}</span><div id="progress">${pages.map(([s],i)=>`<button aria-label="${s}" class="${i===index?'done now':i<index?'done':''}" onclick="jump(${i})" title="${s}"></button>`).join('')}</div><div class="row"><button aria-label="Назад" class="circle" onclick="jump(index-1)">${icon('back')}</button><button class="circle solid" aria-label="${index===20?'С начала':'Дальше'}" onclick="jump((index+1)%pages.length)">${icon(index===20?'again':'next')}</button></div>`
+ prepare(full)
+}
+const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const rand=i=>{const x=Math.sin((i+1)*463.377)*7834;return x-Math.floor(x)}
+const paw=(x,y,n=1,angle=0,color=ink)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${n})" fill="${color}"><ellipse cx="-29" cy="-7" rx="8" ry="12" transform="rotate(-20 -29 -7)"/><ellipse cx="-11" cy="-24" rx="9" ry="13"/><ellipse cx="11" cy="-24" rx="9" ry="13"/><ellipse cx="29" cy="-7" rx="8" ry="12" transform="rotate(20 29 -7)"/><path d="M-21 11Q-14 -7 0 -7Q14 -7 21 11C40 35 18 38 0 31C-22 39 -36 32 -21 11Z"/></g>`
+const strip=(s,h=330,cl='')=>`<svg viewBox="0 0 600 ${h}" class="strip ${cl}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`
+function scenery(){
+ let threads=['','ТЫ ГДЕ','ОКТЯБРЬ','ФЫР','ФЫР-ФЫР','КАК ТЫ?','ОЧЕНЬ','В КАДРЕ','В ЭФИРЕ','ДО ВСТРЕЧИ','МММ','ВЕНЯ','','КТО?','!','РЯДОМ','TUN','АЛЛО','','','']
+ let text=threads[index]||'',isDark=[12,18,19].includes(index);
+ let bg=index===0||index===20?ripple():[5,6,10,11,13].includes(index)?'<div class="rays"></div>':index===14?'<div class="tear"></div>':isDark?'':index===9||index===15?ripple():''
+ if(text&&![5,6,11].includes(index)){
+ let line=(text+' ✦ ').repeat(9)
+ bg+='<div class="rail">'+line+line+'</div><div class="rail second">'+line+line+'</div>'
+ }
+ bg+='<div class="mural">'+times(isDark?64:16,i=>{
+ let n=isDark?4+rand(i+9)*12:12+rand(i+9)*22
+ let shape=index===11?paw(0,0,1.3,25):[0,15,20].includes(index)&&i%3===0?heart(0,0,120,'#ff3153',-14):star(0,0,90,isDark?cream:i%3===0?pages[index][3]:cream)
+ return `<i style="left:${rand(i+51)*100}%;top:${rand(i+101)*102}%;--d:${n}px;--o:-${rand(i+8)*5}s;--t:${3+rand(i)*4}s;opacity:${isDark?.65:.28}"><svg viewBox="-60 -60 120 120">${shape}</svg></i>`})+'</div>'
+ if(index===12||index===18)bg+=city()
+ return '<div class="tex">'+bg+'</div>'
+}
+function city(){
+ let sky=times(23,i=>{let h=Math.floor(rand(i)*100)+70,w=62;return `<g transform="translate(${i*64} ${196-h})"><rect width="${w}" height="${h+8}" fill="#110d28"/>${times(Math.floor(h/21)*3,j=>`<rect x="${9+j%3*18}" y="${10+Math.floor(j/3)*20}" width="9" height="11" fill="${rand(i*60+j)<.25?'#ffd88a':'#342950'}" class="${j%9===1?'windowLight':''}" style="animation-delay:-${rand(i+j)*12}s"/>`)}</g>`})
+ return `<div class="comet"></div><div class="comet twin"></div><svg viewBox="0 0 1470 196" preserveAspectRatio="xMidYMax slice" class="roof">${sky}</svg>`
+}
+function trail(){
+ let line='M40 172C141 -2 179 262 298 136S413 116 482 105Q547 107 554 37'
+ return strip(`<path d="${line}" stroke="${ink}" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round" class="dotted"/>${times(6,i=>{let [x,y]=[[40,172],[131,103],[236,164],[337,98],[458,103],[554,37]][i];return `<g class="stop" style="--j:${i}"><circle cx="${x}" cy="${y}" r="16" stroke="${ink}" stroke-width="5" fill="${[orange,cream,lime,lilac,cream,pink][i]}"/></g>`})}
+ <g class="trip">${heart(0,0,70,'#ff355e')}<animateMotion path="${line}" dur="4.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.84;1" calcMode="linear"/></g>${star(213,52,30)+star(490,176,44,lime)}`,212,'tripmap')
+}
+function orders(){
+ let fries=times(11,i=>`<g transform="rotate(${(i-5)*6.5} 364 234)"><g class="fry" style="--j:${i}"><rect x="${338+(i%3)*15}" y="${38+(i*47)%55}" width="28" height="172" rx="4" fill="${i%2?'#ffcd32':'#ffe377'}" stroke="${ink}" stroke-width="5"/><path d="M${347+i%3*15} ${50+(i*47)%55}v48" stroke="${cream}" stroke-width="5"/></g></g>`)
+ let mug=`<g class="toast" stroke="${ink}" stroke-width="7" stroke-linejoin="round"><path d="M133 143H69Q39 143 39 170V237Q39 257 66 257H146V229H77Q67 229 67 219V180Q67 172 76 172H133Z" fill="${cream}"/><rect x="101" y="106" width="158" height="206" rx="18" fill="${cream}"/><path d="M118 132v153Q118 294 131 294H230Q241 294 241 284V132" stroke-width="4" fill="#ff962d"/>${times(11,i=>`<circle class="foam" style="animation-delay:-${i*.34}s" stroke="none" cx="${130+rand(i)*93}" cy="${215+rand(i+10)*50}" r="${3+rand(i)*5}" fill="#ffe89c"/>`)}
+ <path d="M101 135Q76 127 89 95Q93 83 111 80C112 49 150 45 163 66C192 24 231 53 230 78C273 75 291 127 251 139V175C250 198 220 198 220 175V133Q202 149 180 140Q164 151 139 138V163Q139 187 113 180Q103 177 103 162Z" fill="${cream}"/><path d="M133 207v62M223 219v50" stroke="${cream}" stroke-linecap="round" stroke-width="8"/></g>`
+ return strip(mug+`<g transform="rotate(10 387 208)">${fries}<path d="M257 137Q370 222 476 137L450 316H288Z" fill="#ff4150" stroke="${ink}" stroke-width="7" stroke-linejoin="round"/>${heart(369,248,99,lime,-10)}</g>`+star(47,64,52,lime,14)+star(525,215,67,cream,12)+star(557,166,35,cream,12),350,'bar')
+}
+function telephone(){
+ return strip(`<g transform="rotate(-9 290 185)"><g class="ringing" stroke="${ink}" stroke-width="7" stroke-linejoin="round"><path fill="${ink}" d="M176 135L122 277Q113 313 151 313H469Q495 309 483 281L422 135Z"/><path fill="${orange}" d="M184 108L120 264Q112 292 147 292H467Q497 292 480 258L418 108Z"/><ellipse cx="303" cy="199" rx="104" ry="81" fill="${cream}"/>${times(10,i=>`<circle cx="${303+Math.sin(i*.628)*80}" cy="${199+Math.cos(i*.628)*59}" r="9" stroke-width="3" fill="${lilac}"/>`)}<g stroke="none">${paw(303,196,1.05,9)}</g><path fill="${lime}" d="M78 118Q91 43 152 39Q306 10 453 39Q528 44 534 121L527 151H425Q395 145 401 102Q290 78 205 102Q211 141 193 151H87Z"/><path stroke-width="5" d="M79 126H202M401 126H531M137 73Q175 58 207 60" fill="none"/></g></g><path class="ringline" stroke="${ink}" stroke-width="8" stroke-linecap="round" d="M52 119L27 97M70 97L56 60M541 28L555 8M561 58L589 45"/>${star(95,286,70)}${heart(532,213,94,'#ff3455',14)}`,366,'phone')
+}
+function moon(){
+ return strip(`<circle cx="305" cy="160" r="127" fill="#9670ff" opacity=".17"/><circle cx="305" cy="160" r="108" fill="#a88fff" opacity=".22"/><g class="moon"><path d="M337 64A100 100 0 1 0 402 193A99 99 0 0 1 337 64" fill="#ffebae" stroke="${ink}" stroke-width="6"/><path d="M244 158q11 13 22 0m18 18q10 13 19 1m-45 5q-1 14 12 13" stroke="${ink}" stroke-width="5" stroke-linecap="round"/></g>${heart(386,89,82,pink,-13)+star(113,169,66,lime)+star(476,155,40)+star(155,76,33)+star(502,68,61,lilac)}`,310,'nightmoon')
+}
+function tape(k){
+ let wheels=times(2,i=>`<g transform="translate(${i?417:183} 141)"><g class="spin"><circle r="59" stroke="${ink}" stroke-width="4" fill="${i?lilac:orange}"/>${times(6,j=>`<rect x="-7" y="-49" width="14" height="22" rx="4" fill="${ink}" transform="rotate(${j*60})"/>`)}<circle r="15" fill="${cream}" stroke="${ink}" stroke-width="6"/></g></g>`)
+ return strip(`<rect x="25" y="19" width="550" height="311" rx="22" fill="${ink}"/><rect x="25" y="11" width="550" height="308" rx="22" stroke="${ink}" stroke-width="6" fill="${k?pink:lime}"/><rect x="50" y="41" width="500" height="193" rx="17" stroke="${ink}" stroke-width="6" fill="${cream}"/><rect x="98" y="71" width="404" height="140" rx="70" fill="${ink}"/>${wheels}<path d="M129 315L158 257H446L471 315Z" fill="${cream}" stroke="${ink}" stroke-width="6"/><g class="beat">${heart(300,144,72,'#ff5485')}</g>${times(2,i=>`<circle cx="${i?389:206}" cy="290" r="12" fill="${ink}"/>`)}<path d="M275 289H324" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>${star(550,35,68,pink,16)+star(49,275,52,cream)}`,352,'tape')
+}
+function timeDial(){
+ return '<div class="nightDial">'+moon()+digit('04:49')+'</div>'
+}
+function audioChapter(k){
+ let info=all.audio[k],winner=k?0:1
+ let title=k?'Говорит<br>Ярослав':'В кадре<br>Лисёнок'
+ let caption=k?'Пять минут и 24 секунды заняло самое длинное голосовое Ярослава. В тот же день, 21 октября, Лисёнок поставила свой рекорд — 2 минуты 27 секунд.':'Четыре часа с лишним в кружках Лисёнка. За это время можно дважды посмотреть двухчасовой фильм.'
+ let top=`<div class="deck">${k?tape(k):`<div class="orb">${svg(record()+'<g transform="translate(154 5) scale(1.05)">'+fox(lilac,true)+'</g>'+star(546,150,78,cream)+heart(529,339,110,pink,16))}</div>`}<div class="runtime">${duration(info[1])}</div></div>`
+ return copy(k?'Подкастер года':'Режиссёр года',title,caption,small('Кружки и голосовые вместе звучали бы 10 ч 25 мин 11 с.'))+'<div class="soundstage">'+top+`<div class="wave">${times(46,i=>`<i style="height:${20+Math.abs(Math.sin(i*.53))*78}%;--t:${.45+(i%5)*.15}s;animation-delay:-${i*.087}s"></i>`)}</div>`+tally('Всего · '+info[0],duration(info[1]))+[winner,1-winner].map(a=>tally(names[a]+' · '+A[a].audio[k][0],duration(A[a].audio[k][1]))).join('')+'</div>'
+}
+function exchange(){
+ 
+ return copy('Секретный пароль','Фыр<br><em>фыр</em>','12 раз Ярослав писал «Фыр фыр», и следующей репликой Лисёнок возвращала ему «фыр фыр». Все 12 раз первым был он.',small('Всего 137 таких сообщений. Самый быстрый ответ пришёл через три секунды. Повторим?')+action('Повторить за 3 секунды','echoFyr()'))+`<div class="echoBox"><div class="echoFace">${svg('<g transform="translate(-20 0)">'+fox(orange)+'</g><g transform="translate(720 0) scale(-1 1)">'+fox(lilac,true)+'</g>'+heart(350,200,94,pink))}</div><div id="echoBody">${bubbles(4261,4262)}</div>${button('Все 12 дуэтов','duetList()','method')}</div>`
+}
+function duetList(){openBox('Лисье эхо', '<p>Первым каждый раз писал Ярослав. Время от его «Фыр фыр» до ответа Лисёнка.</p>'+duets.map(([d,t,a,sec])=>tally(d+' · '+t,(sec>=60?Math.floor(sec/60)+' мин ':'')+sec%60+' с')).join(''))}
+function echoFyr(){
+ stopAuto();clearTimeout(foxDelay);let node=$('#echoBody');if(!node)return;
+ node.innerHTML=bubbles(4261)+'<div class="typing"><i></i><i></i><i></i></div>';chime(0);
+ foxDelay=setTimeout(()=>{if(!node.isConnected)return;node.lastElementChild.remove();node.insertAdjacentHTML('beforeend',bubbles(4262));node.lastElementChild.querySelector('.bubble').style.setProperty('--wait','0s');pop(node.lastElementChild,'фыр');chime(1)},3000)
+}
+let foxDelay;
+function fried(){pop($('.bar'),'fries');chime(2);let p=$('.bar');p.getAnimations?.({subtree:true}).forEach(a=>{if(a.animationName==='fryIn'||a.animationName==='glasses')a.currentTime=0})}
+function callVenya(){
+ if(!$('#caller'))return
+ let pick=[1461,5781,16191][phoneStep++%3]
+ $('#caller').innerHTML=bubbles(pick)
+ pop($('.phone'),'paw');chime(1)
+}
+let phoneStep=1
+function scriptPage(){
+ const jokes=[[10254,10255,10256,10258],[9953,9954,9956]]
+ return copy('Комедия года',sub?'За гаражами':'Алло,<br>Ярослав?',sub?'В час ночи вы решили поиграть в PUBG. В чате к этому моменту уже вовсю шла ролевая игра.':'В 01:19 Лисёнок открыла ночную смену техподдержки. Абонент нашёл способ отложить смену тарифа на целый год.',switcher(['23 июля','14 июля'],sub,'sub')+(!sub?action('Чем кончилось?','lastCall()'):''))+bubbles(...jokes[sub])
+}
+function lastCall(){openBox('01:23 · Конец смены','<div style="padding:18px 0">'+bubbles(10258,10261,10262)+'</div>')}
+function midnight(){
+ return copy('Ночь на 18 октября','Ещё одну<br>минуту','04:48. Ещё минута, один кружок от Лисёнка — и вы наконец оставите чат до утра.',action('Весь фрагмент','night()'))+bubbles(13216,13217,13218,13219,13220,13221)
+}
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let heartbeat=0,autoRun=false,elapsed=0,lastFrame=0,watch=0,ghost=0
+let switching=0,sweep=0,delays=[],lovePoints=[],pinned=-1,coverMuted=false
+const lengths=[0,5,5,6,6,5,5,6,6,5,6,5,6,6,7,7,6,6,6,7,0]
+const cue=['','Ты где?','10.26','Топ','Фыр!','Я','Л','REC','• • •','Где?','М-м-м','Алло!','04:49','Кто?','!','♥','Tun','01:19','04:48','384','♥']
+const sceneTime=()=>lengths[index]*2400
+const after=(ms,fn)=>delays.push(setTimeout(fn,ms))
+function updateAuto(){
+ let b=$('#auto');b.hidden=index===0||index===20;b.title=autoRun?'Поставить на паузу':'Включить автопоказ';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(autoRun))
+ b.innerHTML=autoRun?'<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect x="4" y="2" width="4" height="16" rx="1"/><rect x="12" y="2" width="4" height="16" rx="1"/></svg>':icon('play',18)
+ document.documentElement.classList.toggle('rolling',autoRun)
+}
+function stopAuto(){if(autoRun){autoRun=false;cancelAnimationFrame(watch);updateAuto()}}
+function run(){
+ cancelAnimationFrame(watch);lastFrame=performance.now()
+ function loop(t){
+  if(!autoRun)return
+  if(!modal.open&&!document.hidden&&!switching)elapsed+=Math.min(160,Math.max(0,t-lastFrame))
+  lastFrame=t
+  let total=sceneTime()-300;if(!total){stopAuto();return}
+  document.documentElement.style.setProperty('--pct',Math.min(100,elapsed/total*100)+'%')
+  if(elapsed>=total&&!switching){elapsed=0;go(index+1,true);return}
+  watch=requestAnimationFrame(loop)
+ }
+ watch=requestAnimationFrame(loop)
+}
+function flipAuto(){if(autoRun)stopAuto();else if(index>0&&index<20){autoRun=true;updateAuto();run()}}
+function startStory(withSound){
+ if(playing!==withSound)music()
+ autoRun=!reduce
+ if(reduce){go(1,true);return}
+ let intro=$('#cinema')
+ intro.hidden=false
+ intro.innerHTML=times(6,i=>'<i style="--n:'+i+'"></i>')+'<div><span class="caption">1 января · 14:29 · Ярослав</span><strong class="ask">Ты где?</strong><span class="line">Первая фраза года. Вспомним её в финале.</span></div><button onclick="finishIntro()">Пропустить</button>'
+ $('#shell').inert=true
+ after(680,()=>chime(1));after(3570,finishIntro)
+}
+function finishIntro(){
+ if($('#cinema').hidden)return
+ $('#cinema').hidden=true;$('#cinema').innerHTML='';$('#shell').inert=false;go(1,true)
+}
+function changePage(i){
+ if(modal.open)modal.close();clearTimeout(foxDelay);delays.forEach(clearTimeout);delays=[];cancelAnimationFrame(heartbeat);cancelAnimationFrame(ghost)
+ index=i;sub=0;elapsed=0
+ if(i===0){quiz=0;answered=[];mode=rankMode=0;who=2;month=9}
+ if(i===11)phoneStep=1
+ if(i===20||i===0)stopAuto()
+ document.documentElement.style.setProperty('--pct','0%')
+ render();window.scrollTo(0,0);$('#content').focus({preventScroll:true})
+ if(autoRun)run()
+}
+function go(i,keep=false){
+ if(i<0||i>=pages.length)return
+ if(!$('#cinema').hidden){finishIntro();return}
+ if(!keep)stopAuto()
+ if(modal.open)modal.close()
+ if(reduce||i===index){changePage(i);return}
+ clearTimeout(switching);clearTimeout(sweep);cancelAnimationFrame(watch)
+ let layer=$('#curtain'),c=pages[i][3],text=cue[i]
+ let iris=i===4||i===12||i===15||i>=18
+ layer.innerHTML='<b class="'+(iris?'out':'')+'" style="--sw:'+ink+'"></b><b class="'+(iris?'out':'')+'" style="--sw:'+c+'"></b><strong style="--flash:'+ink+'">'+text+'</strong>'
+ chime(i===15||i===20?1:0)
+ switching=setTimeout(()=>{switching=0;changePage(i)},300)
+ sweep=setTimeout(()=>{layer.innerHTML=''},700)
+}
+function jump(i){go(i,false)}
+function pop(el,kind='love'){
+ if(reduce||!el||!el.animate)return
+ let box=el.getBoundingClientRect(),x=box.left+box.width*.5,y=box.top+box.height*.46
+ const colors=['#ff3e73',cream,lilac,lime,orange],fx=$('#fx')
+ for(let j=0;j<21;j++){
+ let p=document.createElement('span'),a=j*2.39996,r=(.17+Math.random()*.32)*Math.min(innerWidth,innerHeight),dx=Math.cos(a)*r,dy=Math.sin(a)*r
+ let shape=kind==='paw'?paw(0,0,1.25,15,ink):kind==='fries'?'<rect x="-13" y="-49" width="26" height="96" rx="5" stroke="'+ink+'" stroke-width="6" fill="#ffda3b"/>':j%3===0?star(0,0,90,colors[j%5]):heart(0,0,108,colors[j%5],-14)
+ let word=['фыр','очень'].includes(kind)&&j%3===0
+ p.innerHTML=word?kind:'<svg viewBox="-60 -60 120 120">'+shape+'</svg>'
+ p.style.cssText='color:'+colors[j%5]+';left:'+x+'px;top:'+y+'px;width:'+(word?'auto':(14+Math.random()*38)+'px')
+ fx.appendChild(p)
+ let duration=860+Math.random()*780
+ p.animate([{transform:'translate(-50%,-50%) scale(.1)',opacity:0},{opacity:1,offset:.12},{transform:'translate('+dx*.85+'px,'+(dy*.94-45)+'px) scale(1) rotate('+a*7+'deg)',opacity:1,offset:.62},{transform:'translate('+dx+'px,'+(dy+35)+'px) scale(.5) rotate('+a*10+'deg)',opacity:0}],{duration:duration,easing:'cubic-bezier(.15,.55,.42,1)',fill:'forwards'})
+ setTimeout(()=>p.remove(),duration+50)
+ }
+}
+function hugMe(el){pop(el,index===0?'фыр':'love');chime(1);if(!reduce&&el.animate)el.animate([{transform:'scale(1)'},{transform:'scale(.94) rotate(-4deg)'},{transform:'scale(1.05) rotate(3deg)'},{transform:'scale(1)'}],{duration:620})}
+function loveScene(){return copy('Одно слово, две интонации',digit('384')+'«люблю»','Каждый огонёк'+' — одно «люблю» из чата. Коснитесь сердца, чтобы узнать, кто и когда это написал.',`<div class="key"><i class="aurora" style="color:#ff765a;background:currentColor"></i>Ярослав · 202 <i class="aurora" style="color:#d8baff;background:currentColor"></i>Лисёнок · 182</div>`+action('Ещё одно «люблю»','nextSpark()'))+`<div class="constellation"><canvas id="loveCanvas" role="button" aria-label="Сердце из 384 слов. Выбрать другое слово" tabindex="0" width="1120" height="1000"></canvas><div id="moment" aria-live="polite"></div></div>`}
+function nextSpark(){selectSpark((pinned+137)%384);chime(1)}
+function selectSpark(i){
+ pinned=i;let [a,d,t]=sparks[i];$('#moment').textContent=names[a]+'   •   '+d+'   •   '+t
+ if(reduce&&index===19)drawLove(1,0)
+}
+function heartMap(){
+ let pts=[]
+ for(let i=0;i<33;i++)for(let j=0;j<33;j++){
+ let x=(i-16+(j%2)*.5)*.084,y=(16-j)*.079
+ let score=x*x+(y-Math.cbrt(x*x)*.48)**2
+ pts.push({x,y,score})
+ }
+ let ordered=pts.sort((a,b)=>a.score-b.score).slice(0,384).sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x))
+ return ordered.map((p,j)=>{let i=j*149%384;return {x:280+p.x*244,y:294-p.y*209,s:i,r:4.7+rand(j)*2.1,phase:rand(j+95)*6.28,lag:rand(j+11)*.51}})
+}
+function drawLove(k,t){
+ const cv=$('#loveCanvas');if(!cv)return
+ const g=cv.getContext('2d');if(!g)return
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,560,500)
+ let scale=reduce?1:1+Math.pow(Math.max(Math.sin(t*.005236),0),6)*.024
+ g.save();g.translate(280,250);g.scale(scale,scale);g.translate(-280,-250)
+ for(let p of lovePoints){
+ let u=Math.min(1,Math.max(0,(k-p.lag)/.48)),v=1-(1-u)**3
+ let x=p.x+(1-v)*(Math.cos(p.phase)*365),y=p.y+(1-v)*(Math.sin(p.phase)*362)
+ let color=sparks[p.s][0]?'#d8baff':'#ff765a'
+ g.globalAlpha=u*(.84+.16*Math.cos(p.phase+t*.003))
+ g.fillStyle=color;g.beginPath();g.arc(x,y,p.r*(.75+.25*v),0,Math.PI*2);g.fill()
+ if(p.s===pinned){g.globalAlpha=u;g.lineWidth=2;g.strokeStyle=cream;g.beginPath();g.arc(x,y,10+Math.sin(t*.005)*2,0,Math.PI*2);g.stroke();g.fillStyle=cream;g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill()}
+ }
+ g.restore()
+}
+function setupLove(){
+ lovePoints=heartMap();let cv=$('#loveCanvas'),start=performance.now()
+ selectSpark(0)
+ const animate=t=>{if(index!==19||!cv.isConnected)return;drawLove(Math.min(1,(t-start)/2500),t-start);heartbeat=requestAnimationFrame(animate)}
+ if(!reduce)heartbeat=requestAnimationFrame(animate)
+ cv.onclick=e=>{
+ let b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*560/b.width,y=(e.clientY-b.top)*500/b.height
+ let best=Infinity,which=0;for(let p of lovePoints){let z=(x-p.x)**2+(y-p.y)**2;if(z<best){best=z;which=p.s}}
+ selectSpark(which);chime(1)
+ }
+ cv.onkeydown=e=>{if(e.key==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();stopAuto();nextSpark()}}
+}
+function prepare(full){
+ $('#shell').dataset.i=index;updateAuto()
+ let q=(sel)=>[...document.querySelectorAll('.scene '+sel)]
+ q('.tally').forEach((el,i)=>el.style.setProperty('--pos',i))
+ q('.chart i').forEach((el,i)=>el.style.setProperty('--pos',i))
+ let d=.20
+ q('.bubble').forEach((el,i)=>{el.style.setProperty('--wait',d+'s');d+=Math.max(.7,Math.min(1.5,el.innerText.length*.014))})
+ if(index===19)setupLove()
+ if(index===20&&full){after(1310,()=>pop($('.art')));after(15500,()=>{if(playing)music()})}
+ if(index===13&&answered[quiz]!==undefined&&!full){
+ let right=answered[quiz]===Q[questions[quiz][0]][0]
+ if(right)pop($('.paper'))
+ chime(right?1:0)
+ }
+ if(!reduce&&(index===1||index===9||index===19)){
+ let el=$('.scene .digit'),val=index===1?[all.total,all.texts,all.words][mode]:index===9?27:384
+ if(el){let start=performance.now();cancelAnimationFrame(ghost);let count=t=>{if(!el.isConnected)return;let a=Math.max(0,Math.min(1,(t-start)/(index===19?2160:1080)));el.textContent=fmt(Math.round(val*(1-(1-a)**3)));if(a<1)ghost=requestAnimationFrame(count)};ghost=requestAnimationFrame(count)}
+ }
+}
+function chime(n){
+ if(!playing||!ctx||ctx.state!=='running')return
+ ;[[60,67],[72,76,79],[64,72,81]][n].forEach((m,j)=>tone(m,ctx.currentTime+.02+j*.088,.48,.085))
+}
+function drum(t,level){
+ let osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.setValueAtTime(116,t);osc.frequency.exponentialRampToValueAtTime(46,t+.125)
+ gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(level,t+.008);gain.gain.exponentialRampToValueAtTime(.0001,t+.32)
+ osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+.34)
+}
+function score(){
+ if(nextTime<ctx.currentTime)nextTime=ctx.currentTime+.035
+ while(nextTime<ctx.currentTime+.28){
+ const soft=[12,14,15,16,18,19,20].includes(index),j=tick%8
+ const chords=soft?[[45,52,60,64],[41,48,57,60],[48,55,59,64],[43,50,59,62]]:[[48,55,59,64],[45,52,55,60],[41,48,55,57],[43,50,53,59]]
+ const chord=chords[Math.floor(tick/8)%4],t=nextTime
+ if(j===0||(!soft&&j===5)){
+ tone(chord[0]-12,t,soft?2.45:1.55,.18)
+ chord.slice(1).forEach((m,i)=>tone(m,t+i*(soft?.12:.035),soft?3.8:1.65,soft?.071:.055,soft?'sine':'triangle'))
+ }
+ if(soft){if(j===3||j===6)tone(chord[j===3?2:3]+12,t,1.94,.054)}
+ else{
+ if(j===0||j===4||j===7&&tick%16===7)drum(t,.18)
+ if(j===2||j===6)tone(85,t,.085,.023,'triangle')
+ const motif=[76,0,79,0,0,74,0,72,0,76,0,72,0,0,71,0,69,0,72,0,76,0,0,79,0,74,0,71,0,67,0,0],m=motif[tick%32]
+ if(m&&index!==14){tone(m,t,.95,.066);tone(m,t+.225,.68,.018)}
+ }
+ const beatTime=Math.max(0,(t-ctx.currentTime)*1000)
+ if(j%2===0&&!reduce)setTimeout(()=>{let el=$('#audio svg');if(playing&&el?.animate)el.animate([{transform:'scale(1.17)'},{transform:'scale(1)'}],{duration:330})},beatTime)
+ tick++;nextTime+=.3
+ }}
+
+$('#home').innerHTML=logo+'Фыр-фыр';$('#home').onclick=()=>jump(0);
+$('#chapters').innerHTML=icon('chapters',18)+'Все главы';$('#chapters').onclick=chapters
+let ctx,master,timer,tick=0,nextTime,playing=false;
+function soundIcon(){let b=$('#audio');b.innerHTML=icon(playing?'sound':'mute');b.title=playing?'Выключить музыку':'Включить музыку';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',playing)}
+function tone(n,t,d,level,type='sine'){
+ let osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.value=440*2**((n-69)/12);
+ gain.gain.setValueAtTime(.00001,t);gain.gain.exponentialRampToValueAtTime(level,t+.028);gain.gain.exponentialRampToValueAtTime(.00001,t+d)
+ osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+d+.03)
+}
+function musicLoop(){score()}
+async function music(){
+ if(!playing){try{ctx??=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();master=ctx.createGain();master.gain.value=.36;master.connect(ctx.destination);nextTime=ctx.currentTime+.05;tick=0;playing=true;musicLoop();timer=setInterval(musicLoop,130)}catch(e){playing=false;clearInterval(timer);openBox('Звук недоступен','<p>Этот браузер не смог запустить аудио. Все главы доступны без звука.</p>')}}
+ else{clearInterval(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.048);playing=false}soundIcon()
+}
+$('#audio').onclick=async()=>{await music();if(index===0){coverMuted=!playing;render(false)}};soundIcon()
+$('#auto').onclick=flipAuto
+document.addEventListener('click',e=>{if(index>0&&e.target.closest('#content button,#loveCanvas'))stopAuto()},true)
+window.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>5)stopAuto()},{passive:true})
+window.addEventListener('touchmove',e=>{if(gesture&&Math.abs(e.touches[0].clientY-gesture.clientY)>28)stopAuto()},{passive:true})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAuto();if(playing)music()}})
+window.addEventListener('keydown',e=>{if(modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(!$('#cinema').hidden){if(['ArrowRight','Escape','Enter',' '].includes(e.key)){e.preventDefault();finishIntro()}return}
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.repeat){e.preventDefault();jump(index+(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(!index)startStory(false);else if(index===20)jump(0);else flipAuto()}
+ if(e.code==='KeyM'&&!e.repeat)$('#audio').click()
+})
+let gesture=null;window.addEventListener('touchstart',e=>{gesture=!modal.open&&e.touches.length===1?e.touches[0]:null},{passive:true})
+window.addEventListener('touchend',e=>{if(!gesture||modal.open)return;let t=e.changedTouches[0],x=t.clientX-gesture.clientX,y=t.clientY-gesture.clientY;gesture=null;if(Math.abs(x)>55&&Math.abs(x)>1.6*Math.abs(y))jump(index+(x<0?1:-1))},{passive:true})
+render()
+</script></body></html>
